@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacific Telecom - Iniciar Sesi&oacute;n</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Palette ── */
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2440;
+      --blue-700: #143562;
+      --blue-600: #1a4b8c;
+      --blue-500: #1e6abf;
+      --blue-400: #3b8de0;
+      --blue-300: #6eb1f0;
+      --cyan-400: #22d3ee;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --white: #ffffff;
+      --red-500: #ef4444;
+      --red-50: #fef2f2;
+      --green-500: #22c55e;
+      --green-50: #f0fdf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background-color: var(--gray-50);
+      color: var(--gray-900);
+    }
+
+    /* ── Wrapper ── */
+    .login-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Left Panel (Branding) ── */
+    .branding-panel {
+      flex: 0 0 50%;
+      background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-700) 50%, var(--blue-500) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 3rem;
+    }
+
+    /* Animated network nodes background */
+    .branding-panel canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: .18;
+      pointer-events: none;
+    }
+
+    .branding-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 440px;
+    }
+
+    .branding-logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      background: rgba(255,255,255,.12);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .branding-logo svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .branding-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.02em;
+      margin-bottom: .25rem;
+      line-height: 1.2;
+    }
+
+    .branding-title span {
+      color: var(--cyan-400);
+    }
+
+    .branding-subtitle {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 2.5rem;
+      line-height: 1.5;
+    }
+
+    .branding-desc {
+      font-size: .875rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .branding-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: .8rem;
+      color: rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+      margin-bottom: 2rem;
+    }
+
+    .branding-badge i {
+      color: var(--cyan-400);
+    }
+
+    /* Feature list */
+    .branding-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 2.5rem;
+      text-align: left;
+    }
+
+    .branding-features .feat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+    }
+
+    .branding-features .feat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .branding-features .feat-icon i {
+      font-size: 1rem;
+      color: var(--cyan-400);
+    }
+
+    /* ── Right Panel (Form) ── */
+    .form-panel {
+      flex: 0 0 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: var(--gray-50);
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-header {
+      margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: .35rem;
+    }
+
+    .form-header p {
+      font-size: .9rem;
+      color: var(--gray-500);
+      margin: 0;
+    }
+
+    /* Card */
+    .login-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 8px 30px rgba(0,0,0,.04);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Form controls */
+    .form-label-custom {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: .4rem;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .input-group-custom {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .input-group-custom .form-control {
+      padding: .7rem .9rem .7rem 2.8rem;
+      font-size: .9rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      height: auto;
+    }
+
+    .input-group-custom .form-control:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.12);
+      background: var(--white);
+      outline: none;
+    }
+
+    .input-group-custom .form-control.is-invalid {
+      border-color: var(--red-500);
+      box-shadow: 0 0 0 3px rgba(239,68,68,.1);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      font-size: 1.1rem;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--gray-400);
+      cursor: pointer;
+      font-size: 1.1rem;
+      z-index: 3;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .toggle-password:hover { color: var(--blue-500); }
+
+    /* Remember & Forgot */
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-check-input:checked {
+      background-color: var(--blue-500);
+      border-color: var(--blue-500);
+    }
+
+    .form-check-label {
+      font-size: .85rem;
+      color: var(--gray-500);
+    }
+
+    .forgot-link {
+      font-size: .85rem;
+      color: var(--blue-500);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .forgot-link:hover {
+      color: var(--blue-700);
+      text-decoration: underline;
+    }
+
+    /* Primary button */
+    .btn-login {
+      width: 100%;
+      padding: .75rem;
+      font-size: .95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+      color: var(--white);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, opacity .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-login:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(30,106,191,.3);
+    }
+
+    .btn-login:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-login:disabled {
+      opacity: .7;
+      cursor: not-allowed;
+    }
+
+    .btn-login .spinner-border {
+      width: 1.1rem;
+      height: 1.1rem;
+      border-width: 2px;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 1.25rem 0;
+      color: var(--gray-400);
+      font-size: .8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200);
+    }
+
+    /* Microsoft button */
+    .btn-microsoft {
+      width: 100%;
+      padding: .7rem;
+      font-size: .9rem;
+      font-weight: 500;
+      border-radius: 10px;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-microsoft:hover {
+      border-color: var(--gray-400);
+      background: var(--gray-50);
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .btn-microsoft svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* 2FA badge */
+    .security-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 1.5rem;
+      padding: .6rem 1rem;
+      border-radius: 8px;
+      background: rgba(30,106,191,.04);
+      border: 1px solid rgba(30,106,191,.1);
+      font-size: .78rem;
+      color: var(--blue-600);
+    }
+
+    .security-notice i {
+      font-size: .9rem;
+    }
+
+    /* Alert messages */
+    .alert-login {
+      border-radius: 10px;
+      font-size: .85rem;
+      padding: .75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: slideDown .3s ease;
+    }
+
+    .alert-login.alert-danger {
+      background: var(--red-50);
+      border: 1px solid rgba(239,68,68,.2);
+      color: var(--red-500);
+    }
+
+    .alert-login.alert-success {
+      background: var(--green-50);
+      border: 1px solid rgba(34,197,94,.2);
+      color: var(--green-500);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 2FA Modal ── */
+    .twofa-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,22,40,.55);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .twofa-overlay.show {
+      display: flex;
+      animation: fadeIn .3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .twofa-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,.15);
+      animation: scaleIn .3s ease;
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .twofa-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+
+    .twofa-icon i {
+      font-size: 1.8rem;
+      color: var(--white);
+    }
+
+    .twofa-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: .35rem;
+      color: var(--gray-900);
+    }
+
+    .twofa-card p {
+      font-size: .875rem;
+      color: var(--gray-500);
+      margin-bottom: 1.75rem;
+    }
+
+    .otp-inputs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .otp-inputs input {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .otp-inputs input:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.12);
+      background: var(--white);
+    }
+
+    .btn-verify {
+      width: 100%;
+      padding: .75rem;
+      font-size: .95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+      color: var(--white);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s;
+    }
+
+    .btn-verify:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(30,106,191,.3);
+    }
+
+    .twofa-resend {
+      margin-top: 1rem;
+      font-size: .8rem;
+      color: var(--gray-500);
+    }
+
+    .twofa-resend a {
+      color: var(--blue-500);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .twofa-resend a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .login-footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--gray-400);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 991.98px) {
+      .branding-panel { display: none; }
+      .form-panel {
+        flex: 1 1 100%;
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .mobile-header {
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        padding: 1rem 1.25rem;
+        background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      }
+
+      .mobile-header .mob-logo {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,.12);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .mobile-header .mob-logo svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .mobile-header .mob-text h1 {
+        font-size: .95rem;
+        font-weight: 700;
+        color: var(--white);
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .mobile-header .mob-text p {
+        font-size: .72rem;
+        color: rgba(255,255,255,.6);
+        margin: 0;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .mobile-header { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile header -->
+  <div class="mobile-header" style="display:none;">
+    <div class="mob-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="4" fill="#22d3ee"/>
+        <circle cx="20" cy="20" r="10" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity=".6"/>
+        <circle cx="20" cy="20" r="16" stroke="#22d3ee" stroke-width="1" fill="none" opacity=".3"/>
+        <line x1="20" y1="4" x2="20" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="36" y1="20" x2="30" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="36" x2="20" y2="30" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="4" y1="20" x2="10" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="mob-text">
+      <h1>PACIFIC TELECOM</h1>
+      <p>Plataforma interna de gesti&oacute;n comercial</p>
+    </div>
+  </div>
+
+  <div class="login-wrapper">
+    <!-- ── LEFT: Branding ── -->
+    <div class="branding-panel">
+      <canvas id="networkCanvas"></canvas>
+      <div class="branding-content">
+        <div class="branding-badge">
+          <i class="bi bi-shield-lock-fill"></i>
+          Acceso corporativo seguro
+        </div>
+
+        <div class="branding-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="4" fill="#22d3ee"/>
+            <circle cx="20" cy="20" r="10" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity=".6"/>
+            <circle cx="20" cy="20" r="16" stroke="#22d3ee" stroke-width="1" fill="none" opacity=".3"/>
+            <line x1="20" y1="4" x2="20" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="36" y1="20" x2="30" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="36" x2="20" y2="30" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4" y1="20" x2="10" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="branding-title">PACIFIC <span>TELECOM</span></h1>
+        <p class="branding-subtitle">Plataforma interna de gesti&oacute;n comercial</p>
+        <p class="branding-desc">Acceso exclusivo para empleados autorizados</p>
+
+        <div class="branding-features">
+          <div class="feat">
+            <div class="feat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+            Gesti&oacute;n comercial en tiempo real
+          </div>
+          <div class="feat">
+            <div class="feat-icon"><i class="bi bi-people-fill"></i></div>
+            Administraci&oacute;n de clientes y contratos
+          </div>
+          <div class="feat">
+            <div class="feat-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+            Reportes y an&aacute;lisis avanzados
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Form ── -->
+    <div class="form-panel">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Iniciar sesi&oacute;n</h2>
+          <p>Ingresa tus credenciales para acceder a la plataforma</p>
+        </div>
+
+        <div class="login-card">
+          <!-- Alerts -->
+          <div class="alert-login alert-danger" id="alertError">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <span id="errorMessage">Credenciales incorrectas. Verifica tu correo y contrase&ntilde;a.</span>
+          </div>
+          <div class="alert-login alert-success" id="alertSuccess">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Autenticaci&oacute;n exitosa. Redirigiendo...</span>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <!-- Email -->
+            <div class="input-group-custom">
+              <label for="email" class="form-label-custom">Correo electr&oacute;nico</label>
+              <div style="position:relative;">
+                <i class="bi bi-envelope input-icon"></i>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="tu.correo@pacifictelecom.com"
+                  required
+                  autocomplete="email"
+                  aria-label="Correo electr&oacute;nico"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group-custom">
+              <label for="password" class="form-label-custom">Contrase&ntilde;a</label>
+              <div style="position:relative;">
+                <i class="bi bi-lock input-icon"></i>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  placeholder="Ingresa tu contrase&ntilde;a"
+                  required
+                  autocomplete="current-password"
+                  aria-label="Contrase&ntilde;a"
+                />
+                <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar contrase&ntilde;a">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Options -->
+            <div class="form-options">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe" />
+                <label class="form-check-label" for="rememberMe">Recordar sesi&oacute;n</label>
+              </div>
+              <a href="#" class="forgot-link" id="forgotLink">&iquest;Olvidaste tu contrase&ntilde;a?</a>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-login" id="btnLogin">
+              <span class="btn-text">Iniciar sesi&oacute;n</span>
+              <span class="spinner-border text-light d-none" id="btnSpinner" role="status">
+                <span class="visually-hidden">Cargando...</span>
+              </span>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="divider">o continuar con</div>
+
+          <!-- Microsoft SSO -->
+          <button type="button" class="btn-microsoft" id="btnMicrosoft">
+            <!-- Microsoft logo -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23">
+              <rect x="1" y="1" width="10" height="10" fill="#f25022"/>
+              <rect x="12" y="1" width="10" height="10" fill="#7fba00"/>
+              <rect x="1" y="12" width="10" height="10" fill="#00a4ef"/>
+              <rect x="12" y="12" width="10" height="10" fill="#ffb900"/>
+            </svg>
+            Iniciar sesi&oacute;n con Outlook
+          </button>
+
+          <!-- 2FA notice -->
+          <div class="security-notice">
+            <i class="bi bi-shield-check"></i>
+            Protegido con autenticaci&oacute;n de dos factores (2FA)
+          </div>
+        </div>
+
+        <div class="login-footer">
+          &copy; 2026 Pacific Telecom. Todos los derechos reservados.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2FA Overlay ── -->
+  <div class="twofa-overlay" id="twofaOverlay">
+    <div class="twofa-card">
+      <div class="twofa-icon">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <h3>Verificaci&oacute;n 2FA</h3>
+      <p>Ingresa el c&oacute;digo de 6 d&iacute;gitos enviado a tu dispositivo</p>
+      <div class="otp-inputs" id="otpInputs">
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="D&iacute;gito 1" />
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="D&iacute;gito 2" />
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="D&iacute;gito 3" />
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="D&iacute;gito 4" />
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="D&iacute;gito 5" />
+        <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="D&iacute;gito 6" />
+      </div>
+      <button type="button" class="btn-verify" id="btnVerify">Verificar c&oacute;digo</button>
+      <div class="twofa-resend">
+        &iquest;No recibiste el c&oacute;digo? <a href="#" id="resendCode">Reenviar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function () {
+      // ── Network Canvas Animation ──
+      const canvas = document.getElementById('networkCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+        const NUM_NODES = 50;
+        const MAX_DIST = 140;
+
+        function resizeCanvas() {
+          canvas.width = canvas.parentElement.offsetWidth;
+          canvas.height = canvas.parentElement.offsetHeight;
+        }
+
+        function initNodes() {
+          nodes = [];
+          for (let i = 0; i < NUM_NODES; i++) {
+            nodes.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              vx: (Math.random() - 0.5) * 0.5,
+              vy: (Math.random() - 0.5) * 0.5,
+              r: Math.random() * 2.5 + 1
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Draw connections
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const dx = nodes[i].x - nodes[j].x;
+              const dy = nodes[i].y - nodes[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < MAX_DIST) {
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[j].x, nodes[j].y);
+                ctx.strokeStyle = 'rgba(34, 211, 238, ' + (1 - dist / MAX_DIST) * 0.6 + ')';
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Draw nodes
+          for (const n of nodes) {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.8)';
+            ctx.fill();
+
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+            if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        resizeCanvas();
+        initNodes();
+        draw();
+        $(window).on('resize', function () { resizeCanvas(); initNodes(); });
+      }
+
+      // ── Toggle Password Visibility ──
+      $('#togglePassword').on('click', function () {
+        const $input = $('#password');
+        const $icon = $(this).find('i');
+        if ($input.attr('type') === 'password') {
+          $input.attr('type', 'text');
+          $icon.removeClass('bi-eye').addClass('bi-eye-slash');
+        } else {
+          $input.attr('type', 'password');
+          $icon.removeClass('bi-eye-slash').addClass('bi-eye');
+        }
+      });
+
+      // ── Form Submission (simulated) ──
+      $('#loginForm').on('submit', function (e) {
+        e.preventDefault();
+
+        const email = $('#email').val().trim();
+        const password = $('#password').val().trim();
+
+        // Reset states
+        $('#alertError, #alertSuccess').css('display', 'none');
+        $('#email, #password').removeClass('is-invalid');
+
+        // Validate
+        let valid = true;
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          $('#email').addClass('is-invalid');
+          valid = false;
+        }
+        if (!password || password.length < 4) {
+          $('#password').addClass('is-invalid');
+          valid = false;
+        }
+        if (!valid) return;
+
+        // Loading state
+        const $btn = $('#btnLogin');
+        const $text = $btn.find('.btn-text');
+        const $spinner = $('#btnSpinner');
+        $btn.prop('disabled', true);
+        $text.text('Verificando...');
+        $spinner.removeClass('d-none');
+
+        // Simulate API call
+        setTimeout(function () {
+          // Demo: show error if email does not contain "pacific"
+          if (email.toLowerCase().indexOf('pacific') === -1) {
+            $spinner.addClass('d-none');
+            $text.text('Iniciar sesi\u00f3n');
+            $btn.prop('disabled', false);
+            $('#alertError').css('display', 'flex');
+            return;
+          }
+
+          // Success -> show 2FA
+          $spinner.addClass('d-none');
+          $text.text('Iniciar sesi\u00f3n');
+          $btn.prop('disabled', false);
+          $('#alertSuccess').css('display', 'flex');
+
+          setTimeout(function () {
+            $('#twofaOverlay').addClass('show');
+            $('#otpInputs input').first().focus();
+          }, 900);
+        }, 1800);
+      });
+
+      // ── Microsoft SSO (simulated) ──
+      $('#btnMicrosoft').on('click', function () {
+        const $this = $(this);
+        $this.prop('disabled', true).html(
+          '<span class="spinner-border spinner-border-sm" role="status"></span> Conectando con Microsoft...'
+        );
+        setTimeout(function () {
+          $this.prop('disabled', false).html(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="20" height="20">' +
+            '<rect x="1" y="1" width="10" height="10" fill="#f25022"/>' +
+            '<rect x="12" y="1" width="10" height="10" fill="#7fba00"/>' +
+            '<rect x="1" y="12" width="10" height="10" fill="#00a4ef"/>' +
+            '<rect x="12" y="12" width="10" height="10" fill="#ffb900"/>' +
+            '</svg> Iniciar sesi\u00f3n con Outlook'
+          );
+          $('#alertSuccess').css('display', 'flex');
+          setTimeout(function () {
+            $('#twofaOverlay').addClass('show');
+            $('#otpInputs input').first().focus();
+          }, 900);
+        }, 2000);
+      });
+
+      // ── OTP Input Navigation ──
+      $('#otpInputs input').on('input', function () {
+        const $this = $(this);
+        if ($this.val().length === 1) {
+          $this.next('input').focus();
+        }
+      }).on('keydown', function (e) {
+        if (e.key === 'Backspace' && !$(this).val()) {
+          $(this).prev('input').focus();
+        }
+      });
+
+      // ── Verify Button (simulated) ──
+      $('#btnVerify').on('click', function () {
+        let code = '';
+        $('#otpInputs input').each(function () {
+          code += $(this).val();
+        });
+        if (code.length < 6) return;
+
+        const $btn = $(this);
+        $btn.prop('disabled', true).html(
+          '<span class="spinner-border spinner-border-sm" role="status"></span> Verificando...'
+        );
+        setTimeout(function () {
+          $btn.html('<i class="bi bi-check-lg"></i> Verificado correctamente');
+          setTimeout(function () {
+            window.location.href = 'dashboard.html';
+          }, 1200);
+        }, 1500);
+      });
+
+      // ── Forgot Password Link ──
+      $('#forgotLink').on('click', function (e) {
+        e.preventDefault();
+        alert('Se enviar\u00e1 un correo de restablecimiento a tu direcci\u00f3n registrada.');
+      });
+
+      // ── Resend Code ──
+      $('#resendCode').on('click', function (e) {
+        e.preventDefault();
+        $(this).text('Enviado!').css('pointer-events', 'none');
+        setTimeout(function () {
+          $('#resendCode').text('Reenviar').css('pointer-events', 'auto');
+        }, 3000);
+      });
+    });
+  </script>
+</body>
+</html>

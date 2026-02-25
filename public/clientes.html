@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacific Telecom - Clientes</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Palette (matches dashboard & login) ── */
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2440;
+      --blue-700: #143562;
+      --blue-600: #1a4b8c;
+      --blue-500: #1e6abf;
+      --blue-400: #3b8de0;
+      --blue-300: #6eb1f0;
+      --cyan-400: #22d3ee;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --white: #ffffff;
+      --red-500: #ef4444;
+      --red-50: #fef2f2;
+      --green-500: #22c55e;
+      --green-50: #f0fdf4;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-800) 100%);
+      z-index: 1040;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s ease;
+    }
+
+    .sidebar-brand {
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-brand-logo {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-logo svg { width: 24px; height: 24px; }
+
+    .sidebar-brand-text h2 {
+      font-size: .85rem; font-weight: 700;
+      color: var(--white); margin: 0; letter-spacing: .02em;
+    }
+
+    .sidebar-brand-text p {
+      font-size: .68rem; color: rgba(255,255,255,.5);
+      margin: 0; margin-top: 2px;
+    }
+
+    .sidebar-nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+
+    .sidebar-nav-label {
+      font-size: .65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .08em; color: rgba(255,255,255,.35);
+      padding: .5rem 1.25rem .4rem;
+    }
+
+    .sidebar-nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: .65rem 1.25rem; font-size: .85rem; font-weight: 500;
+      color: rgba(255,255,255,.6); text-decoration: none;
+      transition: all .2s; cursor: pointer;
+      border-left: 3px solid transparent; margin: 1px 0;
+    }
+
+    .sidebar-nav-item:hover {
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.85);
+    }
+
+    .sidebar-nav-item.active {
+      background: rgba(30,106,191,.35);
+      color: var(--white);
+      border-left-color: var(--cyan-400);
+    }
+
+    .sidebar-nav-item i { font-size: 1.1rem; width: 22px; text-align: center; }
+
+    .sidebar-nav-item .badge-web {
+      margin-left: auto; font-size: .6rem; font-weight: 600;
+      padding: 2px 6px; border-radius: 4px;
+      background: rgba(34,211,238,.15); color: var(--cyan-400);
+    }
+
+    .sidebar-footer { padding: 1rem 1.25rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sidebar-footer .sidebar-nav-item { padding: .6rem 0; border-left: none; color: rgba(255,255,255,.5); }
+    .sidebar-footer .sidebar-nav-item:hover { color: var(--red-500); background: transparent; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed; top: 0; left: var(--sidebar-width); right: 0;
+      height: var(--topbar-height); background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; padding: 0 1.5rem;
+      z-index: 1030; transition: left .3s ease;
+    }
+
+    .topbar-hamburger {
+      display: none; background: none; border: none;
+      font-size: 1.4rem; color: var(--gray-700);
+      cursor: pointer; margin-right: .75rem; padding: 4px;
+    }
+
+    .topbar-search { flex: 1; max-width: 420px; position: relative; }
+    .topbar-search i {
+      position: absolute; left: .85rem; top: 50%;
+      transform: translateY(-50%); color: var(--gray-400); font-size: .95rem;
+    }
+
+    .topbar-search input {
+      width: 100%; padding: .55rem .9rem .55rem 2.5rem;
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      font-size: .85rem; background: var(--gray-50); color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .topbar-search input:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1); background: var(--white);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+    .topbar-icon-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+      transition: border-color .2s, background .2s; color: var(--gray-600);
+    }
+
+    .topbar-icon-btn:hover { border-color: var(--gray-300); background: var(--gray-50); }
+    .topbar-icon-btn i { font-size: 1.1rem; }
+
+    .topbar-icon-btn .notif-dot {
+      position: absolute; top: 7px; right: 7px;
+      width: 8px; height: 8px; background: var(--red-500);
+      border-radius: 50%; border: 2px solid var(--white);
+    }
+
+    .topbar-user {
+      display: flex; align-items: center; gap: 10px;
+      margin-left: 8px; cursor: pointer; padding: 4px 8px;
+      border-radius: 10px; transition: background .2s; position: relative;
+    }
+
+    .topbar-user:hover { background: var(--gray-50); }
+
+    .topbar-avatar {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: .8rem; font-weight: 700;
+    }
+
+    .topbar-user-info { line-height: 1.2; }
+    .topbar-user-info .name { font-size: .82rem; font-weight: 600; color: var(--gray-900); }
+    .topbar-user-info .role { font-size: .7rem; color: var(--gray-500); }
+    .topbar-user .bi-chevron-down { font-size: .7rem; color: var(--gray-400); }
+
+    .user-dropdown {
+      position: absolute; top: 100%; right: 0; margin-top: 8px;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      min-width: 180px; padding: .4rem; display: none; z-index: 1050;
+    }
+
+    .user-dropdown.show { display: block; }
+
+    .user-dropdown a {
+      display: flex; align-items: center; gap: 8px;
+      padding: .55rem .75rem; font-size: .83rem; color: var(--gray-700);
+      text-decoration: none; border-radius: 8px; transition: background .15s;
+    }
+
+    .user-dropdown a:hover { background: var(--gray-50); }
+    .user-dropdown a.logout { color: var(--red-500); }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding-top: var(--topbar-height);
+      min-height: 100vh;
+      transition: margin-left .3s ease;
+    }
+
+    .content-body { padding: 1.5rem; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem;
+    }
+
+    .page-header-left h1 {
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gray-900); margin-bottom: .25rem;
+    }
+
+    .page-header-left p {
+      font-size: .88rem; color: var(--gray-500); margin: 0;
+    }
+
+    .btn-primary-custom {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: .6rem 1.25rem; font-size: .85rem; font-weight: 600;
+      color: var(--white); background: var(--blue-500);
+      border: none; border-radius: 10px; cursor: pointer;
+      transition: background .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--blue-600);
+      box-shadow: 0 4px 14px rgba(30,106,191,.3);
+    }
+
+    .btn-primary-custom i { font-size: 1rem; }
+
+    /* ── FILTERS BAR ── */
+    .filters-bar {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1rem;
+    }
+
+    .filter-search {
+      position: relative; flex: 1; min-width: 220px;
+    }
+
+    .filter-search i {
+      position: absolute; left: .85rem; top: 50%;
+      transform: translateY(-50%); color: var(--gray-400); font-size: .9rem;
+    }
+
+    .filter-search input {
+      width: 100%; padding: .55rem .9rem .55rem 2.4rem;
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      font-size: .84rem; background: var(--gray-50); color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .filter-search input:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1); background: var(--white);
+    }
+
+    .filter-select {
+      padding: .55rem .75rem; border: 1.5px solid var(--gray-200);
+      border-radius: 10px; font-size: .84rem; background: var(--gray-50);
+      color: var(--gray-700); font-family: inherit; cursor: pointer;
+      min-width: 150px; transition: border-color .2s;
+    }
+
+    .filter-select:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1);
+    }
+
+    .filter-count {
+      font-size: .82rem; color: var(--gray-500); font-weight: 500;
+      white-space: nowrap; display: flex; align-items: center; gap: 4px;
+    }
+
+    .filter-count strong { color: var(--gray-900); font-weight: 700; }
+
+    /* ── TABLE CARD ── */
+    .table-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; overflow: hidden;
+    }
+
+    .clients-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+    }
+
+    .clients-table thead th {
+      font-size: .72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--gray-500);
+      padding: .75rem 1rem; border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50); white-space: nowrap;
+      position: sticky; top: 0;
+    }
+
+    .clients-table tbody td {
+      font-size: .83rem; color: var(--gray-700);
+      padding: .75rem 1rem; border-bottom: 1px solid var(--gray-100);
+      vertical-align: middle;
+    }
+
+    .clients-table tbody tr { cursor: pointer; transition: background .15s; }
+    .clients-table tbody tr:hover { background: rgba(30,106,191,.03); }
+    .clients-table tbody tr:last-child td { border-bottom: none; }
+
+    .client-avatar-sm {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700; color: var(--white);
+      margin-right: 10px; vertical-align: middle; flex-shrink: 0;
+    }
+
+    .client-name-cell { display: flex; align-items: center; }
+
+    .client-name-text .cname {
+      font-weight: 600; color: var(--gray-900); font-size: .84rem;
+    }
+
+    .client-name-text .ccode {
+      font-size: .72rem; color: var(--gray-400); margin-top: 1px;
+    }
+
+    .badge-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .74rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .badge-status.active { background: var(--green-50); color: var(--green-500); }
+    .badge-status.inactive { background: var(--gray-100); color: var(--gray-500); }
+
+    .badge-status .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+
+    .badge-status.active .dot { background: var(--green-500); }
+    .badge-status.inactive .dot { background: var(--gray-400); }
+
+    .action-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .15s; color: var(--gray-500);
+      font-size: .9rem;
+    }
+
+    .action-btn:hover { border-color: var(--blue-500); color: var(--blue-500); background: rgba(30,106,191,.04); }
+    .action-btn.danger:hover { border-color: var(--red-500); color: var(--red-500); background: var(--red-50); }
+
+    /* ── PAGINATION ── */
+    .table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.25rem; border-top: 1px solid var(--gray-100);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    .table-footer-info { font-size: .82rem; color: var(--gray-500); }
+
+    .pagination-custom { display: flex; align-items: center; gap: 4px; }
+
+    .pagination-custom .page-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: .82rem; font-weight: 500;
+      color: var(--gray-600); transition: all .15s; font-family: inherit;
+    }
+
+    .pagination-custom .page-btn:hover { border-color: var(--blue-500); color: var(--blue-500); }
+
+    .pagination-custom .page-btn.active {
+      background: var(--blue-500); color: var(--white);
+      border-color: var(--blue-500);
+    }
+
+    .pagination-custom .page-btn:disabled {
+      opacity: .4; cursor: not-allowed;
+    }
+
+    /* ── MODAL STYLES ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,22,42,.5); backdrop-filter: blur(4px);
+      z-index: 1060; display: none; align-items: flex-start;
+      justify-content: center; padding: 2rem; overflow-y: auto;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-panel {
+      background: var(--white); border-radius: 16px;
+      width: 100%; max-width: 720px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      animation: modalSlideIn .3s ease;
+      margin: auto 0;
+    }
+
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header-custom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .modal-header-custom h2 {
+      font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin: 0;
+    }
+
+    .modal-close-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--gray-500); font-size: 1.1rem;
+      transition: all .15s;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--gray-300); background: var(--gray-50);
+    }
+
+    .modal-body-custom { padding: 1.5rem; }
+
+    .modal-footer-custom {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 10px; padding: 1rem 1.5rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .btn-cancel {
+      padding: .55rem 1.25rem; font-size: .84rem; font-weight: 600;
+      color: var(--gray-700); background: var(--white);
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      cursor: pointer; transition: all .15s; font-family: inherit;
+    }
+
+    .btn-cancel:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+    .btn-save {
+      padding: .55rem 1.25rem; font-size: .84rem; font-weight: 600;
+      color: var(--white); background: var(--blue-500);
+      border: none; border-radius: 10px; cursor: pointer;
+      transition: all .15s; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .btn-save:hover { background: var(--blue-600); box-shadow: 0 4px 14px rgba(30,106,191,.3); }
+    .btn-save:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* Form */
+    .form-label-custom {
+      font-size: .78rem; font-weight: 600; color: var(--gray-700);
+      margin-bottom: .35rem; display: block;
+    }
+
+    .form-label-custom .req { color: var(--red-500); margin-left: 2px; }
+
+    .form-input {
+      width: 100%; padding: .6rem .85rem;
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      font-size: .84rem; background: var(--white); color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1);
+    }
+
+    .form-input.is-invalid { border-color: var(--red-500); }
+    .form-input.is-invalid:focus { box-shadow: 0 0 0 3px rgba(239,68,68,.1); }
+
+    .invalid-feedback-custom {
+      font-size: .73rem; color: var(--red-500); margin-top: .3rem;
+      display: none;
+    }
+
+    .invalid-feedback-custom.show { display: block; }
+
+    .readonly-field {
+      background: var(--gray-50); color: var(--gray-500);
+      cursor: not-allowed;
+    }
+
+    .form-section-title {
+      font-size: .75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--gray-400); margin-bottom: .75rem;
+      padding-bottom: .5rem; border-bottom: 1px solid var(--gray-100);
+    }
+
+    /* ── DETAIL PANEL ── */
+    .detail-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,22,42,.5); backdrop-filter: blur(4px);
+      z-index: 1060; display: none;
+      justify-content: flex-end;
+    }
+
+    .detail-overlay.show { display: flex; }
+
+    .detail-panel {
+      width: 100%; max-width: 560px; height: 100vh;
+      background: var(--white); overflow-y: auto;
+      box-shadow: -10px 0 40px rgba(0,0,0,.12);
+      animation: panelSlideIn .3s ease;
+    }
+
+    @keyframes panelSlideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .detail-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 0; background: var(--white); z-index: 2;
+    }
+
+    .detail-header h2 { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin: 0; }
+
+    .detail-body { padding: 1.5rem; }
+
+    .detail-avatar-lg {
+      width: 64px; height: 64px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 800; color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .detail-client-name { font-size: 1.2rem; font-weight: 700; color: var(--gray-900); }
+
+    .detail-client-code {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .78rem; font-weight: 600; padding: 4px 12px;
+      border-radius: 8px; background: rgba(30,106,191,.08);
+      color: var(--blue-600); margin-top: .4rem;
+    }
+
+    .detail-info-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .detail-info-item label {
+      font-size: .72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--gray-400); display: block;
+      margin-bottom: .2rem;
+    }
+
+    .detail-info-item span {
+      font-size: .86rem; font-weight: 500; color: var(--gray-900);
+    }
+
+    /* Tabs */
+    .detail-tabs {
+      display: flex; gap: 0; border-bottom: 2px solid var(--gray-100);
+      margin-top: 1.5rem;
+    }
+
+    .detail-tab-btn {
+      padding: .7rem 1rem; font-size: .82rem; font-weight: 600;
+      color: var(--gray-500); background: none; border: none;
+      cursor: pointer; position: relative; transition: color .2s;
+      font-family: inherit; border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .detail-tab-btn:hover { color: var(--gray-700); }
+
+    .detail-tab-btn.active {
+      color: var(--blue-500);
+      border-bottom-color: var(--blue-500);
+    }
+
+    .detail-tab-content { padding-top: 1rem; }
+    .detail-tab-pane { display: none; }
+    .detail-tab-pane.active { display: block; }
+
+    .mini-table { width: 100%; border-collapse: collapse; }
+
+    .mini-table th {
+      font-size: .7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--gray-400);
+      padding: .5rem .6rem; border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50); text-align: left;
+    }
+
+    .mini-table td {
+      font-size: .8rem; color: var(--gray-700);
+      padding: .55rem .6rem; border-bottom: 1px solid var(--gray-100);
+    }
+
+    .mini-table tr:last-child td { border-bottom: none; }
+
+    .empty-state {
+      text-align: center; padding: 2rem 1rem;
+      color: var(--gray-400); font-size: .84rem;
+    }
+
+    .empty-state i { font-size: 2rem; display: block; margin-bottom: .5rem; }
+
+    /* ── BACKDROP ── */
+    .sidebar-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.4); z-index: 1035;
+      display: none;
+    }
+
+    .sidebar-backdrop.show { display: block; }
+
+    /* ── MOBILE FAB ── */
+    .fab-new-client {
+      display: none; position: fixed; bottom: 24px; right: 24px;
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--blue-500); color: var(--white);
+      border: none; box-shadow: 0 6px 20px rgba(30,106,191,.35);
+      font-size: 1.4rem; cursor: pointer;
+      align-items: center; justify-content: center; z-index: 1020;
+      transition: background .2s, transform .15s;
+    }
+
+    .fab-new-client:hover { background: var(--blue-600); transform: scale(1.05); }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 1100;
+    }
+
+    .toast-msg {
+      display: none; align-items: center; gap: 10px;
+      padding: .75rem 1.25rem; border-radius: 12px;
+      font-size: .84rem; font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      animation: toastIn .3s ease;
+      color: var(--white);
+    }
+
+    .toast-msg.success { background: var(--green-500); }
+    .toast-msg.error { background: var(--red-500); }
+
+    .toast-msg.show { display: flex; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 991.98px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .topbar { left: 0; }
+      .topbar-hamburger { display: flex; }
+      .topbar-user-info { display: none; }
+      .main-content { margin-left: 0; }
+      .content-body { padding: 1rem; }
+      .fab-new-client { display: flex; }
+      .page-header .btn-primary-custom { display: none; }
+      .detail-panel { max-width: 100%; }
+    }
+
+    @media (max-width: 767.98px) {
+      /* Hide table, show cards */
+      .table-desktop { display: none !important; }
+      .cards-mobile { display: block !important; }
+      .filters-bar .row > div { margin-bottom: .5rem; }
+    }
+
+    @media (min-width: 768px) {
+      .cards-mobile { display: none !important; }
+    }
+
+    /* Mobile client cards */
+    .client-card-mobile {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1rem; margin-bottom: .75rem;
+      cursor: pointer; transition: box-shadow .2s;
+    }
+
+    .client-card-mobile:hover { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+
+    .client-card-mobile .card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: .75rem;
+    }
+
+    .client-card-mobile .card-info-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .8rem; color: var(--gray-500); margin-bottom: .3rem;
+    }
+
+    .client-card-mobile .card-info-row i { font-size: .85rem; width: 18px; color: var(--gray-400); }
+
+    .client-card-mobile .card-actions {
+      display: flex; gap: 6px; margin-top: .75rem;
+      padding-top: .75rem; border-top: 1px solid var(--gray-100);
+    }
+
+    /* Sidebar scrollbar */
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+    /* Confirm dialog */
+    .confirm-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,22,42,.5); backdrop-filter: blur(4px);
+      z-index: 1070; display: none; align-items: center;
+      justify-content: center; padding: 1rem;
+    }
+
+    .confirm-overlay.show { display: flex; }
+
+    .confirm-box {
+      background: var(--white); border-radius: 16px;
+      padding: 1.5rem; max-width: 380px; width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      animation: modalSlideIn .3s ease;
+    }
+
+    .confirm-box .icon-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .75rem; font-size: 1.5rem;
+    }
+
+    .confirm-box .icon-circle.warn {
+      background: var(--amber-50); color: var(--amber-500);
+    }
+
+    .confirm-box h3 { font-size: 1rem; font-weight: 700; color: var(--gray-900); margin-bottom: .35rem; }
+    .confirm-box p { font-size: .84rem; color: var(--gray-500); margin-bottom: 1.25rem; }
+
+    .confirm-box .btn-row {
+      display: flex; gap: 10px; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="4" fill="#22d3ee"/>
+          <circle cx="20" cy="20" r="10" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity=".6"/>
+          <circle cx="20" cy="20" r="16" stroke="#22d3ee" stroke-width="1" fill="none" opacity=".3"/>
+          <line x1="20" y1="4" x2="20" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="36" y1="20" x2="30" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="20" y1="36" x2="20" y2="30" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="4" y1="20" x2="10" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>PACIFIC TELECOM</h2>
+        <p>Gestion Comercial</p>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="sidebar-nav-label">Principal</div>
+      <a href="dashboard.html" class="sidebar-nav-item">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+      <a href="clientes.html" class="sidebar-nav-item active">
+        <i class="bi bi-people-fill"></i> Clientes
+      </a>
+      <a href="ventas.html" class="sidebar-nav-item">
+        <i class="bi bi-cart-check-fill"></i> Ventas
+      </a>
+      <a href="contratos.html" class="sidebar-nav-item">
+        <i class="bi bi-file-earmark-text-fill"></i> Contratos
+      </a>
+
+      <div class="sidebar-nav-label" style="margin-top:.5rem;">Administracion</div>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-wifi"></i> Planes
+        <span class="badge-web">WEB</span>
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-person-badge-fill"></i> Empleados
+        <span class="badge-web">WEB</span>
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-receipt"></i> Facturas
+        <span class="badge-web">WEB</span>
+      </a>
+
+      <!-- <div class="sidebar-nav-label" style="margin-top:.5rem;">Analisis</div>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-bar-chart-line-fill"></i> Reportes
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-gear-fill"></i> Configuracion
+      </a> -->
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="sidebar-nav-item">
+        <i class="bi bi-box-arrow-left"></i> Cerrar sesion
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar" id="topbar">
+    <button class="topbar-hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Buscar cliente, venta o contrato..." aria-label="Busqueda global" />
+    </div>
+
+    <div class="topbar-right">
+      <button class="topbar-icon-btn" aria-label="Notificaciones">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+
+      <div class="topbar-user" id="userMenuToggle">
+        <div class="topbar-avatar">CM</div>
+        <div class="topbar-user-info">
+          <div class="name">Carlos Martinez</div>
+          <div class="role">Asesor Comercial</div>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#"><i class="bi bi-person"></i> Mi Perfil</a>
+          <a href="#"><i class="bi bi-gear"></i> Configuracion</a>
+          <hr style="margin:.3rem 0; border-color: var(--gray-100);" />
+          <a href="login.html" class="logout"><i class="bi bi-box-arrow-left"></i> Cerrar sesion</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+    <div class="content-body">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Clientes</h1>
+          <p>Gestion y administracion de clientes registrados</p>
+        </div>
+        <button class="btn-primary-custom" id="btnNewClient">
+          <i class="bi bi-plus-lg"></i> Nuevo cliente
+        </button>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="filters-bar">
+        <div class="row g-2 align-items-center">
+          <div class="col-12 col-md-4">
+            <div class="filter-search">
+              <i class="bi bi-search"></i>
+              <input type="text" id="searchInput" placeholder="Buscar por nombre, identificacion o codigo..." />
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <select class="filter-select" id="filterIdType">
+              <option value="">Tipo de ID</option>
+              <option value="DNI">DNI</option>
+              <option value="RUC">RUC</option>
+              <option value="Pasaporte">Pasaporte</option>
+              <option value="Carnet">Carnet de Extranjeria</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <select class="filter-select" id="filterGender">
+              <option value="">Genero</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <select class="filter-select" id="filterStatus">
+              <option value="">Estado</option>
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2 text-end">
+            <span class="filter-count"><strong id="totalCount">0</strong>&nbsp;clientes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="table-card table-desktop">
+        <div class="table-responsive">
+          <table class="clients-table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Identificacion</th>
+                <th>Telefono</th>
+                <th>Correo electronico</th>
+                <th>Direccion</th>
+                <th>Estado</th>
+                <th style="text-align:center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span class="table-footer-info" id="footerInfo">Mostrando 0 de 0 clientes</span>
+          <div class="pagination-custom" id="pagination">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="cards-mobile" id="mobileCards">
+        <!-- Populated by JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── FAB (mobile) ── -->
+  <button class="fab-new-client" id="fabNewClient" aria-label="Nuevo cliente">
+    <i class="bi bi-plus-lg"></i>
+  </button>
+
+  <!-- ── MODAL: Create / Edit Client ── -->
+  <div class="modal-overlay" id="clientModal">
+    <div class="modal-panel">
+      <div class="modal-header-custom">
+        <h2 id="modalTitle">Nuevo cliente</h2>
+        <button class="modal-close-btn" id="modalCloseBtn"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body-custom">
+        <form id="clientForm" novalidate>
+          <input type="hidden" id="editingIndex" value="-1" />
+
+          <div class="form-section-title" style="margin-top:0;">Datos personales</div>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Nombre <span class="req">*</span></label>
+              <input type="text" class="form-input" id="fNombre" placeholder="Nombre del cliente" />
+              <div class="invalid-feedback-custom" id="errNombre">El nombre es requerido</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Apellido <span class="req">*</span></label>
+              <input type="text" class="form-input" id="fApellido" placeholder="Apellido del cliente" />
+              <div class="invalid-feedback-custom" id="errApellido">El apellido es requerido</div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Genero <span class="req">*</span></label>
+              <select class="form-input" id="fGenero">
+                <option value="">Seleccionar genero</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+              <div class="invalid-feedback-custom" id="errGenero">Seleccione un genero</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Codigo de cliente</label>
+              <input type="text" class="form-input readonly-field" id="fCodigo" readonly placeholder="Se genera automaticamente" />
+            </div>
+          </div>
+
+          <div class="form-section-title">Identificacion</div>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Tipo de identificacion <span class="req">*</span></label>
+              <select class="form-input" id="fTipoId">
+                <option value="">Seleccionar tipo</option>
+                <option value="DNI">DNI</option>
+                <option value="RUC">RUC</option>
+                <option value="Pasaporte">Pasaporte</option>
+                <option value="Carnet">Carnet de Extranjeria</option>
+              </select>
+              <div class="invalid-feedback-custom" id="errTipoId">Seleccione un tipo de identificacion</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Numero de identificacion <span class="req">*</span></label>
+              <input type="text" class="form-input" id="fNumId" placeholder="Numero de documento" />
+              <div class="invalid-feedback-custom" id="errNumId">El numero de identificacion es requerido</div>
+            </div>
+          </div>
+
+          <div class="form-section-title">Contacto</div>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Correo electronico <span class="req">*</span></label>
+              <input type="email" class="form-input" id="fEmail" placeholder="correo@ejemplo.com" />
+              <div class="invalid-feedback-custom" id="errEmail">Ingrese un correo valido</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom">Telefono <span class="req">*</span></label>
+              <input type="text" class="form-input" id="fTelefono" placeholder="+51 999 999 999" />
+              <div class="invalid-feedback-custom" id="errTelefono">El telefono es requerido</div>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label-custom">Direccion <span class="req">*</span></label>
+              <input type="text" class="form-input" id="fDireccion" placeholder="Direccion completa" />
+              <div class="invalid-feedback-custom" id="errDireccion">La direccion es requerida</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer-custom">
+        <button class="btn-cancel" id="modalCancelBtn">Cancelar</button>
+        <button class="btn-save" id="modalSaveBtn">
+          <i class="bi bi-check-lg"></i> Guardar cliente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DETAIL PANEL ── -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-panel">
+      <div class="detail-header">
+        <h2>Detalle del cliente</h2>
+        <button class="modal-close-btn" id="detailCloseBtn"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="detail-body" id="detailBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONFIRM DIALOG ── -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="icon-circle warn"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <h3 id="confirmTitle">Desactivar cliente</h3>
+      <p id="confirmMsg">Esta accion cambiara el estado del cliente. Puede reactivarlo en cualquier momento.</p>
+      <div class="btn-row">
+        <button class="btn-cancel" id="confirmCancelBtn">Cancelar</button>
+        <button class="btn-save" id="confirmOkBtn" style="background:var(--amber-500);">
+          <i class="bi bi-check-lg"></i> Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast-container">
+    <div class="toast-msg" id="toastMsg">
+      <i class="bi bi-check-circle-fill"></i>
+      <span id="toastText">Cliente guardado correctamente</span>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function () {
+
+      /* ── SIDEBAR / TOPBAR (identical to dashboard) ── */
+      const $sidebar = $('#sidebar');
+      const $backdrop = $('#sidebarBackdrop');
+
+      $('#hamburgerBtn').on('click', function () {
+        $sidebar.addClass('open');
+        $backdrop.addClass('show');
+      });
+
+      $backdrop.on('click', function () {
+        $sidebar.removeClass('open');
+        $backdrop.removeClass('show');
+      });
+
+      const $userToggle = $('#userMenuToggle');
+      const $dropdown = $('#userDropdown');
+
+      $userToggle.on('click', function (e) {
+        e.stopPropagation();
+        $dropdown.toggleClass('show');
+      });
+
+      $(document).on('click', function () {
+        $dropdown.removeClass('show');
+      });
+
+      /* ── SAMPLE DATA ── */
+      const avatarColors = [
+        '#1e6abf','#22c55e','#f59e0b','#3b8de0','#22d3ee',
+        '#6eb1f0','#0f2440','#ef4444','#8b5cf6','#ec4899'
+      ];
+
+      function getColor(i) { return avatarColors[i % avatarColors.length]; }
+
+      function initials(n, a) {
+        return (n.charAt(0) + a.charAt(0)).toUpperCase();
+      }
+
+      function genCode(i) {
+        return 'PT-' + String(10000 + i).substring(1);
+      }
+
+      var clients = [
+        { nombre:'Maria', apellido:'Gonzalez', genero:'Femenino', tipoId:'DNI', numId:'45678912', email:'maria.gonzalez@mail.com', telefono:'+51 987 654 321', direccion:'Av. Arequipa 1234, Lima', estado:'Activo' },
+        { nombre:'Juan', apellido:'Perez', genero:'Masculino', tipoId:'DNI', numId:'12345678', email:'juan.perez@mail.com', telefono:'+51 912 345 678', direccion:'Jr. Union 567, Lima', estado:'Activo' },
+        { nombre:'Ana', apellido:'Torres', genero:'Femenino', tipoId:'Pasaporte', numId:'AB1234567', email:'ana.torres@mail.com', telefono:'+51 945 678 123', direccion:'Calle Los Olivos 890, Miraflores', estado:'Activo' },
+        { nombre:'Roberto', apellido:'Diaz', genero:'Masculino', tipoId:'RUC', numId:'20456789123', email:'roberto.diaz@empresa.com', telefono:'+51 998 765 432', direccion:'Av. Industrial 456, Callao', estado:'Activo' },
+        { nombre:'Lucia', apellido:'Mendoza', genero:'Femenino', tipoId:'DNI', numId:'78912345', email:'lucia.mendoza@mail.com', telefono:'+51 923 456 789', direccion:'Av. Brasil 2345, Jesus Maria', estado:'Activo' },
+        { nombre:'Carlos', apellido:'Ruiz', genero:'Masculino', tipoId:'DNI', numId:'36925814', email:'carlos.ruiz@mail.com', telefono:'+51 934 567 891', direccion:'Jr. Ayacucho 678, Breña', estado:'Inactivo' },
+        { nombre:'Elena', apellido:'Vargas', genero:'Femenino', tipoId:'Carnet', numId:'CE987654', email:'elena.vargas@mail.com', telefono:'+51 956 789 123', direccion:'Calle San Martin 321, San Isidro', estado:'Activo' },
+        { nombre:'Pedro', apellido:'Castillo', genero:'Masculino', tipoId:'DNI', numId:'14725836', email:'pedro.castillo@mail.com', telefono:'+51 967 891 234', direccion:'Av. La Marina 999, San Miguel', estado:'Activo' },
+        { nombre:'Sofia', apellido:'Ramirez', genero:'Femenino', tipoId:'DNI', numId:'85274196', email:'sofia.ramirez@mail.com', telefono:'+51 978 912 345', direccion:'Jr. Cusco 444, Lince', estado:'Activo' },
+        { nombre:'Diego', apellido:'Herrera', genero:'Masculino', tipoId:'RUC', numId:'20123456789', email:'diego.herrera@empresa.com', telefono:'+51 989 123 456', direccion:'Av. Javier Prado 1500, San Borja', estado:'Inactivo' },
+        { nombre:'Patricia', apellido:'Gomez', genero:'Femenino', tipoId:'DNI', numId:'95135728', email:'patricia.gomez@mail.com', telefono:'+51 911 234 567', direccion:'Calle Lima 100, Barranco', estado:'Activo' },
+        { nombre:'Miguel', apellido:'Santos', genero:'Masculino', tipoId:'DNI', numId:'75315928', email:'miguel.santos@mail.com', telefono:'+51 922 345 678', direccion:'Av. Colonial 2200, Callao', estado:'Activo' },
+        { nombre:'Carmen', apellido:'Lara', genero:'Femenino', tipoId:'Pasaporte', numId:'XY9876543', email:'carmen.lara@mail.com', telefono:'+51 933 456 789', direccion:'Jr. Tacna 555, Magdalena', estado:'Activo' },
+        { nombre:'Jorge', apellido:'Navarro', genero:'Masculino', tipoId:'DNI', numId:'65498732', email:'jorge.navarro@mail.com', telefono:'+51 944 567 891', direccion:'Av. Salaverry 800, Lince', estado:'Inactivo' },
+        { nombre:'Daniela', apellido:'Rios', genero:'Femenino', tipoId:'DNI', numId:'32165498', email:'daniela.rios@mail.com', telefono:'+51 955 678 912', direccion:'Calle Paz Soldan 230, San Isidro', estado:'Activo' }
+      ];
+
+      // Assign codes
+      clients.forEach(function (c, i) { c.codigo = genCode(i + 1); });
+
+      /* ── Sample related data for detail view ── */
+      var sampleSales = [
+        { fecha:'2026-02-20', plan:'Fibra 100 Mbps', monto:'$85.00', estado:'Completada' },
+        { fecha:'2026-01-15', plan:'Movil Premium', monto:'$45.00', estado:'Completada' },
+        { fecha:'2025-12-03', plan:'TV + Internet', monto:'$120.00', estado:'Completada' }
+      ];
+
+      var sampleContracts = [
+        { codigo:'CTR-0012', plan:'Fibra 100 Mbps', inicio:'2025-03-01', fin:'2026-02-28', estado:'Vigente' },
+        { codigo:'CTR-0035', plan:'Movil Premium', inicio:'2025-06-15', fin:'2026-06-14', estado:'Vigente' }
+      ];
+
+      var sampleInvoices = [
+        { numero:'FAC-0234', fecha:'2026-02-01', monto:'$85.00', estado:'Pagada' },
+        { numero:'FAC-0198', fecha:'2026-01-01', monto:'$85.00', estado:'Pagada' },
+        { numero:'FAC-0156', fecha:'2025-12-01', monto:'$85.00', estado:'Pendiente' }
+      ];
+
+      /* ── STATE ── */
+      var currentPage = 1;
+      var perPage = 8;
+
+      /* ── FILTER + RENDER ── */
+      function getFiltered() {
+        var search = $('#searchInput').val().toLowerCase().trim();
+        var tipoId = $('#filterIdType').val();
+        var genero = $('#filterGender').val();
+        var estado = $('#filterStatus').val();
+
+        return clients.filter(function (c) {
+          var fullName = (c.nombre + ' ' + c.apellido).toLowerCase();
+          var matchSearch = !search || fullName.indexOf(search) !== -1 || c.numId.toLowerCase().indexOf(search) !== -1 || c.codigo.toLowerCase().indexOf(search) !== -1;
+          var matchTipo = !tipoId || c.tipoId === tipoId;
+          var matchGenero = !genero || c.genero === genero;
+          var matchEstado = !estado || c.estado === estado;
+          return matchSearch && matchTipo && matchGenero && matchEstado;
+        });
+      }
+
+      function render() {
+        var filtered = getFiltered();
+        var total = filtered.length;
+        var totalPages = Math.max(1, Math.ceil(total / perPage));
+
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        var start = (currentPage - 1) * perPage;
+        var pageItems = filtered.slice(start, start + perPage);
+
+        $('#totalCount').text(total);
+
+        // Desktop table
+        var $tbody = $('#clientsTableBody');
+        $tbody.empty();
+
+        if (pageItems.length === 0) {
+          $tbody.append(
+            '<tr><td colspan="7" class="empty-state">' +
+            '<i class="bi bi-people"></i>No se encontraron clientes</td></tr>'
+          );
+        } else {
+          pageItems.forEach(function (c, localIdx) {
+            var globalIdx = clients.indexOf(c);
+            var ini = initials(c.nombre, c.apellido);
+            var color = getColor(globalIdx);
+
+            var row = '<tr data-idx="' + globalIdx + '">' +
+              '<td>' +
+                '<div class="client-name-cell">' +
+                  '<div class="client-avatar-sm" style="background:' + color + ';">' + ini + '</div>' +
+                  '<div class="client-name-text">' +
+                    '<div class="cname">' + c.nombre + ' ' + c.apellido + '</div>' +
+                    '<div class="ccode">' + c.codigo + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td>' + c.tipoId + ' ' + c.numId + '</td>' +
+              '<td>' + c.telefono + '</td>' +
+              '<td>' + c.email + '</td>' +
+              '<td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + c.direccion + '">' + c.direccion + '</td>' +
+              '<td>' +
+                '<span class="badge-status ' + (c.estado === 'Activo' ? 'active' : 'inactive') + '">' +
+                  '<span class="dot"></span>' + c.estado +
+                '</span>' +
+              '</td>' +
+              '<td style="text-align:center;">' +
+                '<div style="display:flex;gap:6px;justify-content:center;">' +
+                  '<button class="action-btn btn-view" data-idx="' + globalIdx + '" title="Ver detalle"><i class="bi bi-eye"></i></button>' +
+                  '<button class="action-btn btn-edit" data-idx="' + globalIdx + '" title="Editar"><i class="bi bi-pencil"></i></button>' +
+                  '<button class="action-btn danger btn-toggle-status" data-idx="' + globalIdx + '" title="' + (c.estado === 'Activo' ? 'Desactivar' : 'Activar') + '">' +
+                    '<i class="bi bi-' + (c.estado === 'Activo' ? 'toggle-on' : 'toggle-off') + '"></i>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>';
+
+            $tbody.append(row);
+          });
+        }
+
+        // Footer
+        $('#footerInfo').text(
+          'Mostrando ' + (total === 0 ? 0 : start + 1) + '-' + Math.min(start + perPage, total) + ' de ' + total + ' clientes'
+        );
+
+        // Pagination
+        var $pag = $('#pagination');
+        $pag.empty();
+
+        $pag.append('<button class="page-btn" id="prevPage" ' + (currentPage <= 1 ? 'disabled' : '') + '><i class="bi bi-chevron-left"></i></button>');
+
+        for (var p = 1; p <= totalPages; p++) {
+          $pag.append('<button class="page-btn' + (p === currentPage ? ' active' : '') + '" data-page="' + p + '">' + p + '</button>');
+        }
+
+        $pag.append('<button class="page-btn" id="nextPage" ' + (currentPage >= totalPages ? 'disabled' : '') + '><i class="bi bi-chevron-right"></i></button>');
+
+        // Mobile cards
+        renderMobileCards(pageItems);
+      }
+
+      function renderMobileCards(items) {
+        var $container = $('#mobileCards');
+        $container.empty();
+
+        if (items.length === 0) {
+          $container.html(
+            '<div class="empty-state" style="background:var(--white);border-radius:14px;border:1px solid var(--gray-200);padding:2rem;">' +
+            '<i class="bi bi-people"></i>No se encontraron clientes</div>'
+          );
+          return;
+        }
+
+        items.forEach(function (c) {
+          var globalIdx = clients.indexOf(c);
+          var ini = initials(c.nombre, c.apellido);
+          var color = getColor(globalIdx);
+
+          var card =
+            '<div class="client-card-mobile" data-idx="' + globalIdx + '">' +
+              '<div class="card-top">' +
+                '<div class="client-name-cell">' +
+                  '<div class="client-avatar-sm" style="background:' + color + ';">' + ini + '</div>' +
+                  '<div class="client-name-text">' +
+                    '<div class="cname">' + c.nombre + ' ' + c.apellido + '</div>' +
+                    '<div class="ccode">' + c.codigo + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="badge-status ' + (c.estado === 'Activo' ? 'active' : 'inactive') + '">' +
+                  '<span class="dot"></span>' + c.estado +
+                '</span>' +
+              '</div>' +
+              '<div class="card-info-row"><i class="bi bi-credit-card-2-front"></i> ' + c.tipoId + ' ' + c.numId + '</div>' +
+              '<div class="card-info-row"><i class="bi bi-telephone"></i> ' + c.telefono + '</div>' +
+              '<div class="card-info-row"><i class="bi bi-envelope"></i> ' + c.email + '</div>' +
+              '<div class="card-actions">' +
+                '<button class="action-btn btn-view" data-idx="' + globalIdx + '" title="Ver"><i class="bi bi-eye"></i></button>' +
+                '<button class="action-btn btn-edit" data-idx="' + globalIdx + '" title="Editar"><i class="bi bi-pencil"></i></button>' +
+                '<button class="action-btn danger btn-toggle-status" data-idx="' + globalIdx + '" title="Cambiar estado">' +
+                  '<i class="bi bi-' + (c.estado === 'Activo' ? 'toggle-on' : 'toggle-off') + '"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+
+          $container.append(card);
+        });
+      }
+
+      /* ── EVENTS: FILTERS ── */
+      var debounceTimer;
+      $('#searchInput').on('input', function () {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+          currentPage = 1;
+          render();
+        }, 250);
+      });
+
+      $('#filterIdType, #filterGender, #filterStatus').on('change', function () {
+        currentPage = 1;
+        render();
+      });
+
+      /* ── EVENTS: PAGINATION ── */
+      $(document).on('click', '#prevPage', function () {
+        if (currentPage > 1) { currentPage--; render(); }
+      });
+
+      $(document).on('click', '#nextPage', function () {
+        var totalPages = Math.ceil(getFiltered().length / perPage);
+        if (currentPage < totalPages) { currentPage++; render(); }
+      });
+
+      $(document).on('click', '.page-btn[data-page]', function () {
+        currentPage = parseInt($(this).data('page'));
+        render();
+      });
+
+      /* ── MODAL: OPEN / CLOSE ── */
+      function openModal(editIdx) {
+        clearFormErrors();
+        if (editIdx !== undefined && editIdx >= 0) {
+          var c = clients[editIdx];
+          $('#modalTitle').text('Editar cliente');
+          $('#editingIndex').val(editIdx);
+          $('#fNombre').val(c.nombre);
+          $('#fApellido').val(c.apellido);
+          $('#fGenero').val(c.genero);
+          $('#fTipoId').val(c.tipoId);
+          $('#fNumId').val(c.numId);
+          $('#fEmail').val(c.email);
+          $('#fTelefono').val(c.telefono);
+          $('#fDireccion').val(c.direccion);
+          $('#fCodigo').val(c.codigo);
+          $('#modalSaveBtn').html('<i class="bi bi-check-lg"></i> Actualizar cliente');
+        } else {
+          $('#modalTitle').text('Nuevo cliente');
+          $('#editingIndex').val(-1);
+          $('#clientForm')[0].reset();
+          var newCode = genCode(clients.length + 1);
+          $('#fCodigo').val(newCode);
+          $('#modalSaveBtn').html('<i class="bi bi-check-lg"></i> Guardar cliente');
+        }
+        $('#clientModal').addClass('show');
+      }
+
+      function closeModal() {
+        $('#clientModal').removeClass('show');
+      }
+
+      $('#btnNewClient, #fabNewClient').on('click', function () { openModal(); });
+      $('#modalCloseBtn, #modalCancelBtn').on('click', closeModal);
+
+      $('#clientModal').on('click', function (e) {
+        if ($(e.target).is('#clientModal')) closeModal();
+      });
+
+      /* ── FORM VALIDATION ── */
+      function clearFormErrors() {
+        $('.form-input').removeClass('is-invalid');
+        $('.invalid-feedback-custom').removeClass('show');
+      }
+
+      function showError(fieldId, errId, msg) {
+        $(fieldId).addClass('is-invalid');
+        if (msg) $(errId).text(msg);
+        $(errId).addClass('show');
+      }
+
+      function validateForm() {
+        clearFormErrors();
+        var valid = true;
+
+        var nombre = $.trim($('#fNombre').val());
+        var apellido = $.trim($('#fApellido').val());
+        var genero = $('#fGenero').val();
+        var tipoId = $('#fTipoId').val();
+        var numId = $.trim($('#fNumId').val());
+        var email = $.trim($('#fEmail').val());
+        var telefono = $.trim($('#fTelefono').val());
+        var direccion = $.trim($('#fDireccion').val());
+        var editIdx = parseInt($('#editingIndex').val());
+
+        if (!nombre) { showError('#fNombre', '#errNombre'); valid = false; }
+        if (!apellido) { showError('#fApellido', '#errApellido'); valid = false; }
+        if (!genero) { showError('#fGenero', '#errGenero'); valid = false; }
+        if (!tipoId) { showError('#fTipoId', '#errTipoId'); valid = false; }
+        if (!numId) { showError('#fNumId', '#errNumId'); valid = false; }
+        if (!telefono) { showError('#fTelefono', '#errTelefono'); valid = false; }
+        if (!direccion) { showError('#fDireccion', '#errDireccion'); valid = false; }
+
+        // Email format
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+          showError('#fEmail', '#errEmail', 'El correo es requerido');
+          valid = false;
+        } else if (!emailRegex.test(email)) {
+          showError('#fEmail', '#errEmail', 'El formato del correo no es valido');
+          valid = false;
+        }
+
+        // Duplicate numId
+        if (numId) {
+          var dup = clients.some(function (c, i) {
+            return c.numId.toLowerCase() === numId.toLowerCase() && i !== editIdx;
+          });
+          if (dup) {
+            showError('#fNumId', '#errNumId', 'Este numero de identificacion ya existe');
+            valid = false;
+          }
+        }
+
+        return valid;
+      }
+
+      /* ── SAVE ── */
+      $('#modalSaveBtn').on('click', function () {
+        if (!validateForm()) return;
+
+        var editIdx = parseInt($('#editingIndex').val());
+        var data = {
+          nombre: $.trim($('#fNombre').val()),
+          apellido: $.trim($('#fApellido').val()),
+          genero: $('#fGenero').val(),
+          tipoId: $('#fTipoId').val(),
+          numId: $.trim($('#fNumId').val()),
+          email: $.trim($('#fEmail').val()),
+          telefono: $.trim($('#fTelefono').val()),
+          direccion: $.trim($('#fDireccion').val()),
+        };
+
+        if (editIdx >= 0) {
+          data.codigo = clients[editIdx].codigo;
+          data.estado = clients[editIdx].estado;
+          clients[editIdx] = data;
+          showToast('Cliente actualizado correctamente', 'success');
+        } else {
+          data.codigo = $('#fCodigo').val();
+          data.estado = 'Activo';
+          clients.push(data);
+          showToast('Cliente registrado correctamente', 'success');
+        }
+
+        closeModal();
+        render();
+      });
+
+      /* ── VIEW DETAIL ── */
+      $(document).on('click', '.btn-view', function (e) {
+        e.stopPropagation();
+        var idx = $(this).data('idx');
+        openDetail(idx);
+      });
+
+      // Row click opens detail
+      $(document).on('click', '#clientsTableBody tr', function (e) {
+        if ($(e.target).closest('.action-btn').length) return;
+        var idx = $(this).data('idx');
+        if (idx !== undefined) openDetail(idx);
+      });
+
+      $(document).on('click', '.client-card-mobile', function (e) {
+        if ($(e.target).closest('.action-btn').length) return;
+        var idx = $(this).data('idx');
+        if (idx !== undefined) openDetail(idx);
+      });
+
+      function openDetail(idx) {
+        var c = clients[idx];
+        var ini = initials(c.nombre, c.apellido);
+        var color = getColor(idx);
+
+        var html =
+          '<div style="display:flex;align-items:center;gap:16px;margin-bottom:1.25rem;">' +
+            '<div class="detail-avatar-lg" style="background:' + color + ';margin-bottom:0;">' + ini + '</div>' +
+            '<div>' +
+              '<div class="detail-client-name">' + c.nombre + ' ' + c.apellido + '</div>' +
+              '<div class="detail-client-code"><i class="bi bi-hash"></i> ' + c.codigo + '</div>' +
+            '</div>' +
+            '<span class="badge-status ' + (c.estado === 'Activo' ? 'active' : 'inactive') + '" style="margin-left:auto;">' +
+              '<span class="dot"></span>' + c.estado +
+            '</span>' +
+          '</div>' +
+
+          '<div class="detail-info-grid">' +
+            '<div class="detail-info-item"><label>Genero</label><span>' + c.genero + '</span></div>' +
+            '<div class="detail-info-item"><label>Identificacion</label><span>' + c.tipoId + ' ' + c.numId + '</span></div>' +
+            '<div class="detail-info-item"><label>Telefono</label><span>' + c.telefono + '</span></div>' +
+            '<div class="detail-info-item"><label>Correo</label><span>' + c.email + '</span></div>' +
+            '<div class="detail-info-item" style="grid-column:1/-1;"><label>Direccion</label><span>' + c.direccion + '</span></div>' +
+          '</div>' +
+
+          '<div class="detail-tabs">' +
+            '<button class="detail-tab-btn active" data-tab="ventas">Ventas</button>' +
+            '<button class="detail-tab-btn" data-tab="contratos">Contratos</button>' +
+            '<button class="detail-tab-btn" data-tab="facturas">Facturas</button>' +
+          '</div>' +
+
+          '<div class="detail-tab-content">' +
+            '<div class="detail-tab-pane active" id="tabVentas">' +
+              buildSalesTable() +
+            '</div>' +
+            '<div class="detail-tab-pane" id="tabContratos">' +
+              buildContractsTable() +
+            '</div>' +
+            '<div class="detail-tab-pane" id="tabFacturas">' +
+              buildInvoicesTable() +
+            '</div>' +
+          '</div>';
+
+        $('#detailBody').html(html);
+        $('#detailOverlay').addClass('show');
+
+        // Tab switching
+        $('#detailBody').off('click', '.detail-tab-btn').on('click', '.detail-tab-btn', function () {
+          var tab = $(this).data('tab');
+          $('.detail-tab-btn').removeClass('active');
+          $(this).addClass('active');
+          $('.detail-tab-pane').removeClass('active');
+          $('#tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).addClass('active');
+        });
+      }
+
+      function buildSalesTable() {
+        if (sampleSales.length === 0) return '<div class="empty-state"><i class="bi bi-cart"></i>Sin ventas registradas</div>';
+        var t = '<table class="mini-table"><thead><tr><th>Fecha</th><th>Plan</th><th>Monto</th><th>Estado</th></tr></thead><tbody>';
+        sampleSales.forEach(function (s) {
+          t += '<tr><td>' + s.fecha + '</td><td>' + s.plan + '</td><td><strong>' + s.monto + '</strong></td>' +
+            '<td><span class="badge-status active" style="font-size:.7rem;"><span class="dot"></span>' + s.estado + '</span></td></tr>';
+        });
+        return t + '</tbody></table>';
+      }
+
+      function buildContractsTable() {
+        if (sampleContracts.length === 0) return '<div class="empty-state"><i class="bi bi-file-earmark-text"></i>Sin contratos asociados</div>';
+        var t = '<table class="mini-table"><thead><tr><th>Codigo</th><th>Plan</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead><tbody>';
+        sampleContracts.forEach(function (c) {
+          t += '<tr><td><strong>' + c.codigo + '</strong></td><td>' + c.plan + '</td><td>' + c.inicio + '</td><td>' + c.fin + '</td>' +
+            '<td><span class="badge-status active" style="font-size:.7rem;"><span class="dot"></span>' + c.estado + '</span></td></tr>';
+        });
+        return t + '</tbody></table>';
+      }
+
+      function buildInvoicesTable() {
+        if (sampleInvoices.length === 0) return '<div class="empty-state"><i class="bi bi-receipt"></i>Sin facturas asociadas</div>';
+        var t = '<table class="mini-table"><thead><tr><th>Numero</th><th>Fecha</th><th>Monto</th><th>Estado</th></tr></thead><tbody>';
+        sampleInvoices.forEach(function (f) {
+          var cls = f.estado === 'Pagada' ? 'active' : 'inactive';
+          t += '<tr><td><strong>' + f.numero + '</strong></td><td>' + f.fecha + '</td><td>' + f.monto + '</td>' +
+            '<td><span class="badge-status ' + cls + '" style="font-size:.7rem;"><span class="dot"></span>' + f.estado + '</span></td></tr>';
+        });
+        return t + '</tbody></table>';
+      }
+
+      $('#detailCloseBtn').on('click', function () {
+        $('#detailOverlay').removeClass('show');
+      });
+
+      $('#detailOverlay').on('click', function (e) {
+        if ($(e.target).is('#detailOverlay')) {
+          $('#detailOverlay').removeClass('show');
+        }
+      });
+
+      /* ── EDIT ── */
+      $(document).on('click', '.btn-edit', function (e) {
+        e.stopPropagation();
+        var idx = $(this).data('idx');
+        openModal(idx);
+      });
+
+      /* ── TOGGLE STATUS (with confirm) ── */
+      var pendingToggleIdx = -1;
+
+      $(document).on('click', '.btn-toggle-status', function (e) {
+        e.stopPropagation();
+        pendingToggleIdx = $(this).data('idx');
+        var c = clients[pendingToggleIdx];
+        var isActive = c.estado === 'Activo';
+
+        $('#confirmTitle').text(isActive ? 'Desactivar cliente' : 'Reactivar cliente');
+        $('#confirmMsg').text(
+          isActive
+            ? 'El cliente "' + c.nombre + ' ' + c.apellido + '" sera marcado como inactivo. Puede reactivarlo en cualquier momento.'
+            : 'El cliente "' + c.nombre + ' ' + c.apellido + '" sera reactivado como cliente activo.'
+        );
+        $('#confirmOkBtn').css('background', isActive ? 'var(--amber-500)' : 'var(--green-500)');
+        $('#confirmOverlay').addClass('show');
+      });
+
+      $('#confirmCancelBtn').on('click', function () {
+        $('#confirmOverlay').removeClass('show');
+        pendingToggleIdx = -1;
+      });
+
+      $('#confirmOverlay').on('click', function (e) {
+        if ($(e.target).is('#confirmOverlay')) {
+          $(this).removeClass('show');
+          pendingToggleIdx = -1;
+        }
+      });
+
+      $('#confirmOkBtn').on('click', function () {
+        if (pendingToggleIdx >= 0) {
+          var c = clients[pendingToggleIdx];
+          c.estado = c.estado === 'Activo' ? 'Inactivo' : 'Activo';
+          showToast('Estado del cliente actualizado', 'success');
+          render();
+        }
+        $('#confirmOverlay').removeClass('show');
+        pendingToggleIdx = -1;
+      });
+
+      /* ── TOAST ── */
+      function showToast(msg, type) {
+        var $toast = $('#toastMsg');
+        $('#toastText').text(msg);
+        $toast.removeClass('success error show').addClass(type + ' show');
+        $toast.find('i').attr('class', type === 'success' ? 'bi bi-check-circle-fill' : 'bi bi-x-circle-fill');
+        setTimeout(function () { $toast.removeClass('show'); }, 3000);
+      }
+
+      /* ── INITIAL RENDER ── */
+      render();
+
+    });
+  </script>
+</body>
+</html>

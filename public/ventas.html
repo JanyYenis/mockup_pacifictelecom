@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacific Telecom - Ventas</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Palette (matches dashboard & login) ── */
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2440;
+      --blue-700: #143562;
+      --blue-600: #1a4b8c;
+      --blue-500: #1e6abf;
+      --blue-400: #3b8de0;
+      --blue-300: #6eb1f0;
+      --cyan-400: #22d3ee;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --white: #ffffff;
+      --red-500: #ef4444;
+      --red-50: #fef2f2;
+      --green-500: #22c55e;
+      --green-50: #f0fdf4;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --purple-500: #8b5cf6;
+      --purple-50: #f5f3ff;
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed; top: 0; left: 0;
+      width: var(--sidebar-width); height: 100vh;
+      background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-800) 100%);
+      z-index: 1040; display: flex; flex-direction: column;
+      transition: transform .3s ease;
+    }
+
+    .sidebar-brand {
+      padding: 1.5rem 1.25rem; display: flex; align-items: center;
+      gap: 12px; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-brand-logo {
+      width: 40px; height: 40px; background: rgba(255,255,255,.1);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+
+    .sidebar-brand-logo svg { width: 24px; height: 24px; }
+
+    .sidebar-brand-text h2 {
+      font-size: .85rem; font-weight: 700; color: var(--white);
+      margin: 0; letter-spacing: .02em;
+    }
+
+    .sidebar-brand-text p {
+      font-size: .68rem; color: rgba(255,255,255,.5);
+      margin: 0; margin-top: 2px;
+    }
+
+    .sidebar-nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+
+    .sidebar-nav-label {
+      font-size: .65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .08em; color: rgba(255,255,255,.35);
+      padding: .5rem 1.25rem .4rem;
+    }
+
+    .sidebar-nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: .65rem 1.25rem; font-size: .85rem; font-weight: 500;
+      color: rgba(255,255,255,.6); text-decoration: none;
+      transition: all .2s; cursor: pointer;
+      border-left: 3px solid transparent; margin: 1px 0;
+    }
+
+    .sidebar-nav-item:hover {
+      background: rgba(255,255,255,.06); color: rgba(255,255,255,.85);
+    }
+
+    .sidebar-nav-item.active {
+      background: rgba(30,106,191,.35); color: var(--white);
+      border-left-color: var(--cyan-400);
+    }
+
+    .sidebar-nav-item i { font-size: 1.1rem; width: 22px; text-align: center; }
+
+    .sidebar-nav-item .badge-web {
+      margin-left: auto; font-size: .6rem; font-weight: 600;
+      padding: 2px 6px; border-radius: 4px;
+      background: rgba(34,211,238,.15); color: var(--cyan-400);
+    }
+
+    .sidebar-footer { padding: 1rem 1.25rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sidebar-footer .sidebar-nav-item { padding: .6rem 0; border-left: none; color: rgba(255,255,255,.5); }
+    .sidebar-footer .sidebar-nav-item:hover { color: var(--red-500); background: transparent; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed; top: 0; left: var(--sidebar-width); right: 0;
+      height: var(--topbar-height); background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; padding: 0 1.5rem;
+      z-index: 1030; transition: left .3s ease;
+    }
+
+    .topbar-hamburger {
+      display: none; background: none; border: none;
+      font-size: 1.4rem; color: var(--gray-700);
+      cursor: pointer; margin-right: .75rem; padding: 4px;
+    }
+
+    .topbar-search { flex: 1; max-width: 420px; position: relative; }
+    .topbar-search i {
+      position: absolute; left: .85rem; top: 50%;
+      transform: translateY(-50%); color: var(--gray-400); font-size: .95rem;
+    }
+
+    .topbar-search input {
+      width: 100%; padding: .55rem .9rem .55rem 2.5rem;
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      font-size: .85rem; background: var(--gray-50); color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .topbar-search input:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1); background: var(--white);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+    .topbar-icon-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+      transition: border-color .2s, background .2s; color: var(--gray-600);
+    }
+
+    .topbar-icon-btn:hover { border-color: var(--gray-300); background: var(--gray-50); }
+    .topbar-icon-btn i { font-size: 1.1rem; }
+
+    .topbar-icon-btn .notif-dot {
+      position: absolute; top: 7px; right: 7px;
+      width: 8px; height: 8px; background: var(--red-500);
+      border-radius: 50%; border: 2px solid var(--white);
+    }
+
+    .topbar-user {
+      display: flex; align-items: center; gap: 10px;
+      margin-left: 8px; cursor: pointer; padding: 4px 8px;
+      border-radius: 10px; transition: background .2s; position: relative;
+    }
+
+    .topbar-user:hover { background: var(--gray-50); }
+
+    .topbar-avatar {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: .8rem; font-weight: 700;
+    }
+
+    .topbar-user-info { line-height: 1.2; }
+    .topbar-user-info .name { font-size: .82rem; font-weight: 600; color: var(--gray-900); }
+    .topbar-user-info .role { font-size: .7rem; color: var(--gray-500); }
+    .topbar-user .bi-chevron-down { font-size: .7rem; color: var(--gray-400); }
+
+    .user-dropdown {
+      position: absolute; top: 100%; right: 0; margin-top: 8px;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      min-width: 180px; padding: .4rem; display: none; z-index: 1050;
+    }
+
+    .user-dropdown.show { display: block; }
+
+    .user-dropdown a {
+      display: flex; align-items: center; gap: 8px;
+      padding: .55rem .75rem; font-size: .83rem; color: var(--gray-700);
+      text-decoration: none; border-radius: 8px; transition: background .15s;
+    }
+
+    .user-dropdown a:hover { background: var(--gray-50); }
+    .user-dropdown a.logout { color: var(--red-500); }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding-top: var(--topbar-height);
+      min-height: 100vh;
+      transition: margin-left .3s ease;
+    }
+
+    .content-body { padding: 1.5rem; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem;
+    }
+
+    .page-header-left h1 {
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gray-900); margin-bottom: .25rem;
+    }
+
+    .page-header-left p { font-size: .88rem; color: var(--gray-500); margin: 0; }
+
+    .btn-primary-custom {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: .6rem 1.25rem; font-size: .85rem; font-weight: 600;
+      color: var(--white); background: var(--blue-500);
+      border: none; border-radius: 10px; cursor: pointer;
+      transition: background .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--blue-600); box-shadow: 0 4px 14px rgba(30,106,191,.3);
+    }
+
+    .btn-primary-custom i { font-size: 1rem; }
+
+    .btn-outline-custom {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: .55rem 1.1rem; font-size: .84rem; font-weight: 600;
+      color: var(--gray-700); background: var(--white);
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      cursor: pointer; transition: all .15s; font-family: inherit;
+    }
+
+    .btn-outline-custom:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+    /* ── VIEW TOGGLE ── */
+    .view-toggle {
+      display: flex; background: var(--gray-100); border-radius: 10px; padding: 3px;
+    }
+
+    .view-toggle-btn {
+      padding: .45rem 1rem; font-size: .82rem; font-weight: 600;
+      border: none; border-radius: 8px; cursor: pointer;
+      background: transparent; color: var(--gray-500);
+      transition: all .2s; font-family: inherit;
+    }
+
+    .view-toggle-btn.active {
+      background: var(--white); color: var(--blue-500);
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+
+    /* ── STEPPER ── */
+    .stepper-container {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+    }
+
+    .stepper {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; position: relative;
+    }
+
+    .stepper-step {
+      display: flex; align-items: center; gap: 10px; position: relative;
+      z-index: 2; cursor: default;
+    }
+
+    .stepper-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .82rem; font-weight: 700;
+      border: 2px solid var(--gray-300); background: var(--white);
+      color: var(--gray-400); transition: all .3s ease;
+      flex-shrink: 0;
+    }
+
+    .stepper-step.active .stepper-circle {
+      border-color: var(--blue-500); background: var(--blue-500);
+      color: var(--white); box-shadow: 0 0 0 4px rgba(30,106,191,.15);
+    }
+
+    .stepper-step.completed .stepper-circle {
+      border-color: var(--green-500); background: var(--green-500);
+      color: var(--white);
+    }
+
+    .stepper-label {
+      font-size: .78rem; font-weight: 600; color: var(--gray-400);
+      transition: color .3s;
+    }
+
+    .stepper-step.active .stepper-label { color: var(--blue-500); }
+    .stepper-step.completed .stepper-label { color: var(--green-500); }
+
+    .stepper-line {
+      flex: 1; height: 2px; background: var(--gray-200);
+      margin: 0 12px; min-width: 30px; transition: background .3s;
+    }
+
+    .stepper-line.completed { background: var(--green-500); }
+
+    /* ── WIZARD CARD ── */
+    .wizard-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; overflow: hidden;
+    }
+
+    .wizard-body { padding: 1.5rem; }
+
+    .wizard-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem; border-top: 1px solid var(--gray-100);
+      gap: 12px;
+    }
+
+    .wizard-step-panel { display: none; }
+    .wizard-step-panel.active { display: block; }
+
+    /* ── STEP 1 - CLIENTE ── */
+    .search-client-box {
+      position: relative; margin-bottom: 1.5rem;
+    }
+
+    .search-client-box i {
+      position: absolute; left: 1rem; top: 50%;
+      transform: translateY(-50%); color: var(--gray-400); font-size: 1.1rem;
+    }
+
+    .search-client-input {
+      width: 100%; padding: .85rem 1rem .85rem 3rem;
+      border: 2px solid var(--gray-200); border-radius: 12px;
+      font-size: .95rem; background: var(--gray-50); color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .search-client-input:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 4px rgba(30,106,191,.1); background: var(--white);
+    }
+
+    .search-results {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      max-height: 260px; overflow-y: auto; display: none; z-index: 10;
+    }
+
+    .search-results.show { display: block; }
+
+    .search-result-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 1rem; cursor: pointer; transition: background .15s;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: rgba(30,106,191,.04); }
+
+    .search-result-item .sr-info { display: flex; align-items: center; gap: 12px; }
+
+    .search-result-item .sr-avatar {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+
+    .search-result-item .sr-name { font-size: .85rem; font-weight: 600; color: var(--gray-900); }
+    .search-result-item .sr-id { font-size: .75rem; color: var(--gray-500); }
+    .search-result-item .sr-code {
+      font-size: .72rem; font-weight: 600; padding: 3px 8px;
+      border-radius: 6px; background: rgba(30,106,191,.08); color: var(--blue-600);
+    }
+
+    .selected-client-card {
+      display: none; background: var(--green-50); border: 1.5px solid var(--green-500);
+      border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem;
+    }
+
+    .selected-client-card.show { display: flex; }
+
+    .selected-client-card .sc-left { display: flex; align-items: center; gap: 14px; flex: 1; }
+
+    .selected-client-card .sc-avatar {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+
+    .selected-client-card .sc-name { font-size: 1rem; font-weight: 700; color: var(--gray-900); }
+    .selected-client-card .sc-detail { font-size: .8rem; color: var(--gray-600); }
+
+    .selected-client-card .sc-remove {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--gray-500); font-size: 1rem;
+      transition: all .15s; flex-shrink: 0;
+    }
+
+    .selected-client-card .sc-remove:hover { border-color: var(--red-500); color: var(--red-500); }
+
+    /* ── STEP 2 - PLANES ── */
+    .plan-card {
+      background: var(--white); border: 2px solid var(--gray-200);
+      border-radius: 14px; padding: 1.5rem; height: 100%;
+      transition: all .2s; cursor: pointer; position: relative;
+    }
+
+    .plan-card:hover { border-color: var(--blue-300); box-shadow: 0 4px 20px rgba(30,106,191,.1); }
+
+    .plan-card.selected {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.15);
+    }
+
+    .plan-card.popular { border-color: var(--cyan-400); }
+
+    .plan-popular-badge {
+      position: absolute; top: -1px; right: 20px;
+      background: var(--cyan-400); color: var(--blue-900);
+      font-size: .68rem; font-weight: 700; padding: 4px 12px;
+      border-radius: 0 0 8px 8px; text-transform: uppercase; letter-spacing: .04em;
+    }
+
+    .plan-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1rem;
+    }
+
+    .plan-name { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin-bottom: .25rem; }
+
+    .plan-price {
+      font-size: 1.8rem; font-weight: 800; color: var(--blue-500); margin-bottom: .25rem;
+    }
+
+    .plan-price span { font-size: .85rem; font-weight: 500; color: var(--gray-500); }
+
+    .plan-features { list-style: none; padding: 0; margin: 1rem 0; }
+
+    .plan-features li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .82rem; color: var(--gray-600); padding: .35rem 0;
+    }
+
+    .plan-features li i { color: var(--green-500); font-size: .9rem; flex-shrink: 0; }
+
+    .plan-select-btn {
+      width: 100%; padding: .65rem; font-size: .85rem; font-weight: 600;
+      border: 2px solid var(--gray-200); border-radius: 10px;
+      background: var(--white); color: var(--gray-700); cursor: pointer;
+      transition: all .2s; font-family: inherit; margin-top: auto;
+    }
+
+    .plan-select-btn:hover { border-color: var(--blue-500); color: var(--blue-500); }
+
+    .plan-card.selected .plan-select-btn {
+      background: var(--blue-500); color: var(--white); border-color: var(--blue-500);
+    }
+
+    /* Summary sidebar */
+    .wizard-summary {
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1.25rem; height: fit-content;
+      position: sticky; top: calc(var(--topbar-height) + 1.5rem);
+    }
+
+    .wizard-summary h4 {
+      font-size: .85rem; font-weight: 700; color: var(--gray-900);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: .5rem 0; border-bottom: 1px solid var(--gray-200);
+      font-size: .82rem;
+    }
+
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .label { color: var(--gray-500); font-weight: 500; }
+    .summary-row .value { color: var(--gray-900); font-weight: 600; text-align: right; }
+
+    .summary-total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .75rem 0 0; margin-top: .5rem;
+      border-top: 2px solid var(--gray-300);
+    }
+
+    .summary-total .label { font-size: .85rem; font-weight: 700; color: var(--gray-900); }
+    .summary-total .value { font-size: 1.15rem; font-weight: 800; color: var(--blue-500); }
+
+    /* ── STEP 3 - DOCUMENTOS ── */
+    .dropzone {
+      border: 2px dashed var(--gray-300); border-radius: 14px;
+      padding: 2.5rem; text-align: center; cursor: pointer;
+      transition: all .2s; background: var(--gray-50);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--blue-500); background: rgba(30,106,191,.03);
+    }
+
+    .dropzone-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: rgba(30,106,191,.08); color: var(--blue-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin: 0 auto 1rem;
+    }
+
+    .dropzone h5 { font-size: .95rem; font-weight: 600; color: var(--gray-700); margin-bottom: .25rem; }
+    .dropzone p { font-size: .82rem; color: var(--gray-500); margin: 0; }
+    .dropzone .browse-link { color: var(--blue-500); font-weight: 600; cursor: pointer; }
+
+    .uploaded-file {
+      display: none; background: var(--white); border: 1.5px solid var(--gray-200);
+      border-radius: 14px; padding: 1rem 1.25rem; margin-top: 1rem;
+    }
+
+    .uploaded-file.show { display: flex; align-items: center; gap: 14px; }
+
+    .uploaded-file .uf-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--red-50); color: var(--red-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+
+    .uploaded-file .uf-info { flex: 1; }
+    .uploaded-file .uf-name { font-size: .85rem; font-weight: 600; color: var(--gray-900); }
+    .uploaded-file .uf-size { font-size: .75rem; color: var(--gray-500); }
+
+    .uploaded-file .uf-check {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green-50); color: var(--green-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; flex-shrink: 0;
+    }
+
+    .uploaded-file .uf-remove {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: none; background: var(--gray-50); color: var(--gray-500);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: .85rem; transition: all .15s; flex-shrink: 0;
+    }
+
+    .uploaded-file .uf-remove:hover { background: var(--red-50); color: var(--red-500); }
+
+    /* ── STEP 4 - CONTRATO ── */
+    .contract-preview {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 2rem; max-height: 350px;
+      overflow-y: auto; font-size: .84rem; line-height: 1.7;
+      color: var(--gray-700); margin-bottom: 1.5rem;
+    }
+
+    .contract-preview h5 { font-size: 1rem; font-weight: 700; color: var(--gray-900); text-align: center; margin-bottom: .5rem; }
+    .contract-preview h6 { font-size: .88rem; font-weight: 700; color: var(--gray-800); margin: 1rem 0 .5rem; }
+    .contract-preview p { margin-bottom: .75rem; }
+
+    .signature-section {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1.25rem;
+    }
+
+    .signature-section h5 {
+      font-size: .9rem; font-weight: 700; color: var(--gray-900);
+      margin-bottom: .75rem; display: flex; align-items: center; gap: 8px;
+    }
+
+    .signature-canvas-wrapper {
+      position: relative; border: 2px solid var(--gray-200);
+      border-radius: 10px; overflow: hidden; background: var(--white);
+    }
+
+    .signature-canvas-wrapper canvas {
+      width: 100%; height: 180px; display: block; cursor: crosshair;
+    }
+
+    .signature-placeholder {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray-400); font-size: .85rem; font-weight: 500;
+      pointer-events: none; transition: opacity .3s;
+    }
+
+    .signature-placeholder.hidden { opacity: 0; }
+
+    .signature-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: .75rem;
+    }
+
+    .signature-notice {
+      font-size: .78rem; font-weight: 500; color: var(--amber-500);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .terms-check {
+      margin-top: 1rem; display: flex; align-items: flex-start; gap: 10px;
+    }
+
+    .terms-check input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 2px;
+      accent-color: var(--blue-500); cursor: pointer; flex-shrink: 0;
+    }
+
+    .terms-check label {
+      font-size: .84rem; color: var(--gray-700); cursor: pointer; font-weight: 500;
+    }
+
+    /* ── STEP 5 - CONFIRMACION ── */
+    .confirm-summary-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem;
+    }
+
+    .confirm-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .65rem 0; border-bottom: 1px solid var(--gray-100);
+    }
+
+    .confirm-row:last-child { border-bottom: none; }
+
+    .confirm-row .cr-label { font-size: .84rem; color: var(--gray-500); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .confirm-row .cr-value { font-size: .88rem; font-weight: 600; color: var(--gray-900); }
+
+    .confirm-row .cr-check {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .82rem; font-weight: 600; color: var(--green-500);
+    }
+
+    .close-sale-btn {
+      width: 100%; padding: 1rem; font-size: 1.05rem; font-weight: 700;
+      color: var(--white); background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+      border: none; border-radius: 14px; cursor: pointer;
+      transition: all .2s; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+
+    .close-sale-btn:hover {
+      box-shadow: 0 8px 30px rgba(30,106,191,.35);
+      transform: translateY(-1px);
+    }
+
+    .close-sale-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* ── SUCCESS SCREEN ── */
+    .success-screen {
+      display: none; text-align: center; padding: 3rem 1rem;
+    }
+
+    .success-screen.show { display: block; }
+
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--green-50); color: var(--green-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; margin: 0 auto 1.25rem;
+      animation: successPop .5s ease;
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); }
+    }
+
+    .success-screen h2 { font-size: 1.4rem; font-weight: 800; color: var(--gray-900); margin-bottom: .5rem; }
+    .success-screen p { font-size: .9rem; color: var(--gray-500); margin-bottom: 1.5rem; }
+
+    .success-detail {
+      display: inline-flex; flex-direction: column; gap: .5rem;
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1.25rem 2rem; margin-bottom: 2rem;
+    }
+
+    .success-detail .sd-row {
+      display: flex; justify-content: space-between; gap: 2rem;
+      font-size: .85rem;
+    }
+
+    .success-detail .sd-row .label { color: var(--gray-500); }
+    .success-detail .sd-row .value { font-weight: 700; color: var(--gray-900); }
+
+    .success-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── SALES LIST TABLE ── */
+    .table-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; overflow: hidden;
+    }
+
+    .sales-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+    }
+
+    .sales-table thead th {
+      font-size: .72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--gray-500);
+      padding: .75rem 1rem; border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50); white-space: nowrap;
+    }
+
+    .sales-table tbody td {
+      font-size: .83rem; color: var(--gray-700);
+      padding: .75rem 1rem; border-bottom: 1px solid var(--gray-100);
+      vertical-align: middle;
+    }
+
+    .sales-table tbody tr { transition: background .15s; }
+    .sales-table tbody tr:hover { background: rgba(30,106,191,.03); }
+    .sales-table tbody tr:last-child td { border-bottom: none; }
+
+    .badge-sale-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .74rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .badge-sale-status.closed { background: var(--green-50); color: var(--green-500); }
+    .badge-sale-status.pending { background: var(--amber-50); color: var(--amber-500); }
+
+    .badge-sale-status .dot { width: 6px; height: 6px; border-radius: 50%; }
+    .badge-sale-status.closed .dot { background: var(--green-500); }
+    .badge-sale-status.pending .dot { background: var(--amber-500); }
+
+    .action-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .15s; color: var(--gray-500); font-size: .9rem;
+    }
+
+    .action-btn:hover { border-color: var(--blue-500); color: var(--blue-500); background: rgba(30,106,191,.04); }
+
+    .table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.25rem; border-top: 1px solid var(--gray-100);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    .table-footer-info { font-size: .82rem; color: var(--gray-500); }
+
+    /* ── MODAL (Quick Client) ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,22,42,.5); backdrop-filter: blur(4px);
+      z-index: 1060; display: none; align-items: flex-start;
+      justify-content: center; padding: 2rem; overflow-y: auto;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-panel {
+      background: var(--white); border-radius: 16px;
+      width: 100%; max-width: 560px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      animation: modalSlideIn .3s ease; margin: auto 0;
+    }
+
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header-custom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .modal-header-custom h2 { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin: 0; }
+
+    .modal-close-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--gray-500); font-size: 1.1rem;
+      transition: all .15s;
+    }
+
+    .modal-close-btn:hover { border-color: var(--gray-300); background: var(--gray-50); }
+
+    .modal-body-custom { padding: 1.5rem; }
+
+    .modal-footer-custom {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 10px; padding: 1rem 1.5rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .btn-cancel {
+      padding: .55rem 1.25rem; font-size: .84rem; font-weight: 600;
+      color: var(--gray-700); background: var(--white);
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      cursor: pointer; transition: all .15s; font-family: inherit;
+    }
+
+    .btn-cancel:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+    .btn-save {
+      padding: .55rem 1.25rem; font-size: .84rem; font-weight: 600;
+      color: var(--white); background: var(--blue-500);
+      border: none; border-radius: 10px; cursor: pointer;
+      transition: all .15s; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .btn-save:hover { background: var(--blue-600); box-shadow: 0 4px 14px rgba(30,106,191,.3); }
+
+    /* Form fields */
+    .form-label-custom {
+      font-size: .78rem; font-weight: 600; color: var(--gray-700);
+      margin-bottom: .35rem; display: block;
+    }
+
+    .form-label-custom .req { color: var(--red-500); margin-left: 2px; }
+
+    .form-input {
+      width: 100%; padding: .6rem .85rem;
+      border: 1.5px solid var(--gray-200); border-radius: 10px;
+      font-size: .84rem; background: var(--white); color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s; font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none; border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1);
+    }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 1100;
+    }
+
+    .toast-msg {
+      display: none; align-items: center; gap: 10px;
+      padding: .75rem 1.25rem; border-radius: 12px;
+      font-size: .84rem; font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      animation: toastIn .3s ease; color: var(--white);
+    }
+
+    .toast-msg.success { background: var(--green-500); }
+    .toast-msg.show { display: flex; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── BACKDROP ── */
+    .sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.4);
+      z-index: 1035; display: none;
+    }
+
+    .sidebar-backdrop.show { display: block; }
+
+    /* ── MOBILE FAB ── */
+    .fab-new-sale {
+      display: none; position: fixed; bottom: 24px; right: 24px;
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--blue-500); color: var(--white);
+      border: none; box-shadow: 0 6px 20px rgba(30,106,191,.35);
+      font-size: 1.4rem; cursor: pointer;
+      align-items: center; justify-content: center; z-index: 1020;
+      transition: background .2s, transform .15s;
+    }
+
+    .fab-new-sale:hover { background: var(--blue-600); transform: scale(1.05); }
+
+    /* ── MOBILE BOTTOM BAR (wizard) ── */
+    .mobile-bottom-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--white); border-top: 1px solid var(--gray-200);
+      padding: .75rem 1rem; z-index: 1020;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.06);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 991.98px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .topbar { left: 0; }
+      .topbar-hamburger { display: flex; }
+      .topbar-user-info { display: none; }
+      .main-content { margin-left: 0; }
+      .content-body { padding: 1rem; }
+      .stepper-label { display: none; }
+      .stepper-line { min-width: 16px; margin: 0 6px; }
+      .stepper-circle { width: 34px; height: 34px; font-size: .78rem; }
+      .fab-new-sale { display: flex; }
+      .page-header .btn-primary-custom.desktop-only { display: none; }
+    }
+
+    @media (max-width: 767.98px) {
+      .stepper-container { padding: 1rem; }
+      .stepper { flex-wrap: nowrap; }
+      .wizard-body { padding: 1rem; }
+      .wizard-footer { display: none; }
+      .mobile-bottom-bar.wizard-active { display: flex; gap: 10px; }
+      .mobile-bottom-bar .btn-primary-custom,
+      .mobile-bottom-bar .btn-outline-custom { flex: 1; justify-content: center; }
+      .plan-card { margin-bottom: .75rem; }
+      .summary-sidebar-mobile { display: block !important; margin-top: 1rem; }
+      .table-desktop-sales { display: none !important; }
+      .cards-mobile-sales { display: block !important; }
+      .contract-preview { max-height: 250px; padding: 1.25rem; }
+    }
+
+    @media (min-width: 768px) {
+      .summary-sidebar-mobile { display: none !important; }
+      .cards-mobile-sales { display: none !important; }
+    }
+
+    /* Mobile sales cards */
+    .sale-card-mobile {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 14px; padding: 1rem; margin-bottom: .75rem;
+    }
+
+    .sale-card-mobile .card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: .5rem;
+    }
+
+    .sale-card-mobile .card-info-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .8rem; color: var(--gray-500); margin-bottom: .3rem;
+    }
+
+    .sale-card-mobile .card-info-row i { font-size: .85rem; width: 18px; color: var(--gray-400); }
+
+    .sale-card-mobile .card-actions {
+      display: flex; gap: 6px; margin-top: .75rem;
+      padding-top: .75rem; border-top: 1px solid var(--gray-100);
+    }
+
+    /* Sidebar scrollbar */
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+    /* Vertical stepper for mobile */
+    @media (max-width: 575.98px) {
+      .topbar-search { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="4" fill="#22d3ee"/>
+          <circle cx="20" cy="20" r="10" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity=".6"/>
+          <circle cx="20" cy="20" r="16" stroke="#22d3ee" stroke-width="1" fill="none" opacity=".3"/>
+          <line x1="20" y1="4" x2="20" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="36" y1="20" x2="30" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="20" y1="36" x2="20" y2="30" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="4" y1="20" x2="10" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>PACIFIC TELECOM</h2>
+        <p>Gestion Comercial</p>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="sidebar-nav-label">Principal</div>
+      <a href="dashboard.html" class="sidebar-nav-item">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+      <a href="clientes.html" class="sidebar-nav-item">
+        <i class="bi bi-people-fill"></i> Clientes
+      </a>
+      <a href="ventas.html" class="sidebar-nav-item active">
+        <i class="bi bi-cart-check-fill"></i> Ventas
+      </a>
+      <a href="contratos.html" class="sidebar-nav-item">
+        <i class="bi bi-file-earmark-text-fill"></i> Contratos
+      </a>
+
+      <div class="sidebar-nav-label" style="margin-top:.5rem;">Administracion</div>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-wifi"></i> Planes
+        <span class="badge-web">WEB</span>
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-person-badge-fill"></i> Empleados
+        <span class="badge-web">WEB</span>
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-receipt"></i> Facturas
+        <span class="badge-web">WEB</span>
+      </a>
+
+      <!-- <div class="sidebar-nav-label" style="margin-top:.5rem;">Analisis</div>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-bar-chart-line-fill"></i> Reportes
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-gear-fill"></i> Configuracion
+      </a> -->
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="sidebar-nav-item">
+        <i class="bi bi-box-arrow-left"></i> Cerrar sesion
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar" id="topbar">
+    <button class="topbar-hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Buscar cliente, venta o contrato..." aria-label="Busqueda global" />
+    </div>
+
+    <div class="topbar-right">
+      <button class="topbar-icon-btn" aria-label="Notificaciones">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+
+      <div class="topbar-user" id="userMenuToggle">
+        <div class="topbar-avatar">CM</div>
+        <div class="topbar-user-info">
+          <div class="name">Carlos Martinez</div>
+          <div class="role">Asesor Comercial</div>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#"><i class="bi bi-person"></i> Mi Perfil</a>
+          <a href="#"><i class="bi bi-gear"></i> Configuracion</a>
+          <a href="login.html" class="logout"><i class="bi bi-box-arrow-left"></i> Cerrar sesion</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+    <div class="content-body">
+
+      <!-- === SALES LIST VIEW === -->
+      <div id="viewSalesList">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>Ventas</h1>
+            <p>Registro y gestion de ventas comerciales</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="btn-primary-custom desktop-only" id="btnNewSale">
+              <i class="bi bi-plus-lg"></i> Nueva Venta
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar" style="margin-bottom:1rem;">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <div class="filter-search" style="position:relative;">
+                <i class="bi bi-search" style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:.9rem;"></i>
+                <input type="text" class="form-input" style="padding-left:2.4rem;" placeholder="Buscar por numero, cliente..." id="salesSearch" />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select class="form-input" id="salesStatusFilter" style="cursor:pointer;">
+                <option value="">Todos los estados</option>
+                <option value="Cerrada">Cerrada</option>
+                <option value="Pendiente">Pendiente</option>
+              </select>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <span class="filter-count" id="salesCount"><strong>12</strong> ventas encontradas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="table-card table-desktop-sales">
+          <div style="overflow-x:auto;">
+            <table class="sales-table" id="salesTable">
+              <thead>
+                <tr>
+                  <th>No. Venta</th>
+                  <th>Cliente</th>
+                  <th>Plan</th>
+                  <th>Valor</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                  <th style="text-align:center;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody">
+                <!-- JS fills this -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-footer-info" id="salesFooterInfo">Mostrando 1-8 de 12 ventas</span>
+          </div>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div class="cards-mobile-sales" id="salesMobileCards">
+          <!-- JS fills this -->
+        </div>
+      </div>
+
+      <!-- === WIZARD VIEW === -->
+      <div id="viewWizard" style="display:none;">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>Nueva Venta</h1>
+            <p>Complete los pasos para registrar una venta</p>
+          </div>
+          <button class="btn-outline-custom" id="btnBackToList">
+            <i class="bi bi-arrow-left"></i> Volver al listado
+          </button>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper-container">
+          <div class="stepper" id="stepper">
+            <div class="stepper-step active" data-step="1">
+              <div class="stepper-circle">1</div>
+              <span class="stepper-label">Cliente</span>
+            </div>
+            <div class="stepper-line" data-line="1"></div>
+
+            <div class="stepper-step" data-step="2">
+              <div class="stepper-circle">2</div>
+              <span class="stepper-label">Plan</span>
+            </div>
+            <div class="stepper-line" data-line="2"></div>
+
+            <div class="stepper-step" data-step="3">
+              <div class="stepper-circle">3</div>
+              <span class="stepper-label">Documentos</span>
+            </div>
+            <div class="stepper-line" data-line="3"></div>
+
+            <div class="stepper-step" data-step="4">
+              <div class="stepper-circle">4</div>
+              <span class="stepper-label">Contrato</span>
+            </div>
+            <div class="stepper-line" data-line="4"></div>
+
+            <div class="stepper-step" data-step="5">
+              <div class="stepper-circle">5</div>
+              <span class="stepper-label">Confirmacion</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <!-- Main wizard area -->
+          <div class="col-lg-8">
+            <div class="wizard-card">
+              <!-- ── STEP 1: CLIENTE ── -->
+              <div class="wizard-step-panel active" data-panel="1">
+                <div class="wizard-body">
+                  <h4 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem;">Seleccionar Cliente</h4>
+                  <p style="font-size:.84rem;color:var(--gray-500);margin-bottom:1.25rem;">Busque un cliente existente o cree uno nuevo</p>
+
+                  <div class="search-client-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="search-client-input" placeholder="Buscar cliente por nombre, identificacion o codigo..." id="wizClientSearch" autocomplete="off" />
+                    <div class="search-results" id="clientSearchResults"></div>
+                  </div>
+
+                  <div class="selected-client-card" id="selectedClientCard">
+                    <div class="sc-left">
+                      <div class="sc-avatar" id="scAvatar" style="background:linear-gradient(135deg,var(--blue-600),var(--blue-400));">--</div>
+                      <div>
+                        <div class="sc-name" id="scName">--</div>
+                        <div class="sc-detail" id="scDetail">--</div>
+                      </div>
+                    </div>
+                    <button class="sc-remove" id="btnRemoveClient" aria-label="Quitar cliente"><i class="bi bi-x-lg"></i></button>
+                  </div>
+
+                  <div style="text-align:center;margin-top:1rem;">
+                    <button class="btn-outline-custom" id="btnQuickClient">
+                      <i class="bi bi-person-plus"></i> Crear cliente nuevo
+                    </button>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <div></div>
+                  <button class="btn-primary-custom" id="btnStep1Next" disabled>
+                    Siguiente <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ── STEP 2: PLAN ── -->
+              <div class="wizard-step-panel" data-panel="2">
+                <div class="wizard-body">
+                  <h4 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem;">Seleccionar Plan</h4>
+                  <p style="font-size:.84rem;color:var(--gray-500);margin-bottom:1.25rem;">Elija el plan de servicio para el cliente</p>
+
+                  <div class="row g-3" id="plansContainer">
+                    <!-- Plan: Basico -->
+                    <div class="col-md-6 col-lg-4">
+                      <div class="plan-card" data-plan="basico">
+                        <div class="plan-icon" style="background:rgba(30,106,191,.08);color:var(--blue-500);">
+                          <i class="bi bi-wifi"></i>
+                        </div>
+                        <div class="plan-name">Basico</div>
+                        <div class="plan-price">$29<span>/mes</span></div>
+                        <ul class="plan-features">
+                          <li><i class="bi bi-check-circle-fill"></i> Internet 50 Mbps</li>
+                          <li><i class="bi bi-check-circle-fill"></i> 1 Linea telefonica</li>
+                          <li><i class="bi bi-check-circle-fill"></i> Soporte 24/7</li>
+                        </ul>
+                        <button class="plan-select-btn">Seleccionar</button>
+                      </div>
+                    </div>
+
+                    <!-- Plan: Plus -->
+                    <div class="col-md-6 col-lg-4">
+                      <div class="plan-card popular" data-plan="plus">
+                        <div class="plan-popular-badge">Popular</div>
+                        <div class="plan-icon" style="background:rgba(34,211,238,.1);color:var(--cyan-400);">
+                          <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <div class="plan-name">Plus</div>
+                        <div class="plan-price">$49<span>/mes</span></div>
+                        <ul class="plan-features">
+                          <li><i class="bi bi-check-circle-fill"></i> Internet 150 Mbps</li>
+                          <li><i class="bi bi-check-circle-fill"></i> 2 Lineas telefonicas</li>
+                          <li><i class="bi bi-check-circle-fill"></i> TV 80 canales</li>
+                          <li><i class="bi bi-check-circle-fill"></i> Soporte prioritario</li>
+                        </ul>
+                        <button class="plan-select-btn">Seleccionar</button>
+                      </div>
+                    </div>
+
+                    <!-- Plan: Premium -->
+                    <div class="col-md-6 col-lg-4">
+                      <div class="plan-card" data-plan="premium">
+                        <div class="plan-icon" style="background:rgba(139,92,246,.1);color:var(--purple-500);">
+                          <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <div class="plan-name">Premium</div>
+                        <div class="plan-price">$89<span>/mes</span></div>
+                        <ul class="plan-features">
+                          <li><i class="bi bi-check-circle-fill"></i> Internet 500 Mbps</li>
+                          <li><i class="bi bi-check-circle-fill"></i> 3 Lineas telefonicas</li>
+                          <li><i class="bi bi-check-circle-fill"></i> TV 200+ canales HD</li>
+                          <li><i class="bi bi-check-circle-fill"></i> Soporte VIP dedicado</li>
+                          <li><i class="bi bi-check-circle-fill"></i> Router premium incluido</li>
+                        </ul>
+                        <button class="plan-select-btn">Seleccionar</button>
+                      </div>
+                    </div>
+
+                    <!-- Plan: Empresarial -->
+                    <div class="col-md-6 col-lg-4">
+                      <div class="plan-card" data-plan="empresarial">
+                        <div class="plan-icon" style="background:rgba(245,158,11,.1);color:var(--amber-500);">
+                          <i class="bi bi-building"></i>
+                        </div>
+                        <div class="plan-name">Empresarial</div>
+                        <div class="plan-price">$149<span>/mes</span></div>
+                        <ul class="plan-features">
+                          <li><i class="bi bi-check-circle-fill"></i> Internet 1 Gbps simetrico</li>
+                          <li><i class="bi bi-check-circle-fill"></i> 5 Lineas telefonicas</li>
+                          <li><i class="bi bi-check-circle-fill"></i> IP fija dedicada</li>
+                          <li><i class="bi bi-check-circle-fill"></i> SLA 99.9% garantizado</li>
+                          <li><i class="bi bi-check-circle-fill"></i> Gerente de cuenta</li>
+                        </ul>
+                        <button class="plan-select-btn">Seleccionar</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mobile summary -->
+                  <div class="summary-sidebar-mobile" style="display:none;">
+                    <div class="wizard-summary" id="summaryMobile"></div>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <button class="btn-outline-custom btn-prev" data-prev="1">
+                    <i class="bi bi-arrow-left"></i> Anterior
+                  </button>
+                  <button class="btn-primary-custom" id="btnStep2Next" disabled>
+                    Siguiente <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ── STEP 3: DOCUMENTOS ── -->
+              <div class="wizard-step-panel" data-panel="3">
+                <div class="wizard-body">
+                  <h4 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem;">Carga de Documentos</h4>
+                  <p style="font-size:.84rem;color:var(--gray-500);margin-bottom:1.25rem;">Suba el documento de identidad del cliente</p>
+
+                  <div class="dropzone" id="dropzone">
+                    <div class="dropzone-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                    <h5>Arrastra y suelta el archivo aqui</h5>
+                    <p>o <span class="browse-link" id="browseLink">selecciona un archivo</span> de tu dispositivo</p>
+                    <p style="margin-top:.5rem;font-size:.75rem;color:var(--gray-400);">Formato permitido: PDF - Maximo 5MB</p>
+                    <input type="file" id="fileInput" accept=".pdf" style="display:none;" />
+                  </div>
+
+                  <div class="uploaded-file" id="uploadedFile">
+                    <div class="uf-icon"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                    <div class="uf-info">
+                      <div class="uf-name" id="uploadedFileName">documento.pdf</div>
+                      <div class="uf-size" id="uploadedFileSize">1.2 MB</div>
+                    </div>
+                    <div class="uf-check"><i class="bi bi-check-lg"></i></div>
+                    <button class="uf-remove" id="btnRemoveFile" aria-label="Eliminar archivo"><i class="bi bi-trash3"></i></button>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <button class="btn-outline-custom btn-prev" data-prev="2">
+                    <i class="bi bi-arrow-left"></i> Anterior
+                  </button>
+                  <button class="btn-primary-custom" id="btnStep3Next" disabled>
+                    Siguiente <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ── STEP 4: CONTRATO ── -->
+              <div class="wizard-step-panel" data-panel="4">
+                <div class="wizard-body">
+                  <h4 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem;">Contrato y Firma Digital</h4>
+                  <p style="font-size:.84rem;color:var(--gray-500);margin-bottom:1.25rem;">Revise el contrato y firme digitalmente</p>
+
+                  <div class="contract-preview" id="contractPreview">
+                    <h5>CONTRATO DE PRESTACION DE SERVICIOS DE TELECOMUNICACIONES</h5>
+                    <p style="text-align:center;color:var(--gray-500);font-size:.8rem;">Pacific Telecom S.A. - NIT 900.123.456-7</p>
+
+                    <h6>CLAUSULA PRIMERA - OBJETO</h6>
+                    <p>En virtud del presente contrato, PACIFIC TELECOM S.A., en adelante EL PRESTADOR, se compromete a suministrar al CLIENTE los servicios de telecomunicaciones correspondientes al plan seleccionado, incluyendo los servicios de internet, telefonia y/o television segun las caracteristicas descritas en el plan contratado.</p>
+
+                    <h6>CLAUSULA SEGUNDA - DURACION</h6>
+                    <p>El presente contrato tendra una duracion inicial de doce (12) meses, contados a partir de la fecha de activacion del servicio. Transcurrido el periodo inicial, el contrato se renovara automaticamente por periodos iguales, salvo que alguna de las partes manifieste su voluntad de terminarlo con un preaviso minimo de treinta (30) dias.</p>
+
+                    <h6>CLAUSULA TERCERA - OBLIGACIONES DEL PRESTADOR</h6>
+                    <p>EL PRESTADOR se compromete a: a) Proveer el servicio en las condiciones y velocidades estipuladas en el plan contratado. b) Garantizar la disponibilidad del servicio de conformidad con los niveles de servicio (SLA) establecidos. c) Brindar soporte tecnico en los horarios y canales definidos para el plan seleccionado.</p>
+
+                    <h6>CLAUSULA CUARTA - OBLIGACIONES DEL CLIENTE</h6>
+                    <p>EL CLIENTE se compromete a: a) Realizar el pago oportuno de las facturas emitidas por EL PRESTADOR. b) Hacer uso adecuado de los equipos y servicios proporcionados. c) Notificar cualquier novedad o cambio de domicilio con un preaviso minimo de quince (15) dias.</p>
+
+                    <h6>CLAUSULA QUINTA - TARIFAS Y PAGOS</h6>
+                    <p>El valor del servicio sera el correspondiente al plan seleccionado al momento de la firma. Los pagos se realizaran de manera mensual y anticipada dentro de los primeros cinco (5) dias de cada periodo de facturacion.</p>
+                  </div>
+
+                  <div class="signature-section">
+                    <h5><i class="bi bi-pen"></i> Firma Digital</h5>
+
+                    <div class="signature-canvas-wrapper">
+                      <canvas id="signatureCanvas"></canvas>
+                      <div class="signature-placeholder" id="sigPlaceholder">Firme aqui con el mouse o el dedo</div>
+                    </div>
+
+                    <div class="signature-actions">
+                      <div class="signature-notice" id="sigNotice">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Firma obligatoria para continuar
+                      </div>
+                      <button class="btn-outline-custom" id="btnClearSig" style="padding:.4rem .85rem;font-size:.8rem;">
+                        <i class="bi bi-arrow-counterclockwise"></i> Limpiar
+                      </button>
+                    </div>
+
+                    <div class="terms-check">
+                      <input type="checkbox" id="termsCheck" />
+                      <label for="termsCheck">Acepto los terminos y condiciones del contrato de prestacion de servicios de telecomunicaciones</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <button class="btn-outline-custom btn-prev" data-prev="3">
+                    <i class="bi bi-arrow-left"></i> Anterior
+                  </button>
+                  <button class="btn-primary-custom" id="btnStep4Next" disabled>
+                    Siguiente <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ── STEP 5: CONFIRMACION ── -->
+              <div class="wizard-step-panel" data-panel="5">
+                <div class="wizard-body" id="confirmBody">
+                  <h4 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.25rem;">Confirmacion de Venta</h4>
+                  <p style="font-size:.84rem;color:var(--gray-500);margin-bottom:1.25rem;">Verifique la informacion antes de cerrar la venta</p>
+
+                  <div class="confirm-summary-card">
+                    <div class="confirm-row">
+                      <span class="cr-label"><i class="bi bi-person-fill" style="color:var(--blue-500);"></i> Cliente</span>
+                      <span class="cr-value" id="cfClient">--</span>
+                    </div>
+                    <div class="confirm-row">
+                      <span class="cr-label"><i class="bi bi-wifi" style="color:var(--cyan-400);"></i> Plan</span>
+                      <span class="cr-value" id="cfPlan">--</span>
+                    </div>
+                    <div class="confirm-row">
+                      <span class="cr-label"><i class="bi bi-currency-dollar" style="color:var(--green-500);"></i> Valor mensual</span>
+                      <span class="cr-value" id="cfPrice">--</span>
+                    </div>
+                    <div class="confirm-row">
+                      <span class="cr-label"><i class="bi bi-calendar3" style="color:var(--amber-500);"></i> Fecha</span>
+                      <span class="cr-value" id="cfDate">--</span>
+                    </div>
+                    <div class="confirm-row">
+                      <span class="cr-label"><i class="bi bi-file-earmark-pdf" style="color:var(--red-500);"></i> Documento cargado</span>
+                      <span class="cr-check"><i class="bi bi-check-circle-fill"></i> Verificado</span>
+                    </div>
+                    <div class="confirm-row">
+                      <span class="cr-label"><i class="bi bi-pen" style="color:var(--purple-500);"></i> Contrato firmado</span>
+                      <span class="cr-check"><i class="bi bi-check-circle-fill"></i> Firmado</span>
+                    </div>
+                  </div>
+
+                  <button class="close-sale-btn" id="btnCloseSale">
+                    <i class="bi bi-check2-circle"></i> Cerrar Venta
+                  </button>
+                </div>
+
+                <!-- Success Screen -->
+                <div class="success-screen" id="successScreen">
+                  <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+                  <h2>Venta registrada correctamente</h2>
+                  <p>La venta ha sido procesada y registrada en el sistema</p>
+
+                  <div class="success-detail">
+                    <div class="sd-row">
+                      <span class="label">No. Venta</span>
+                      <span class="value" id="successSaleNum">--</span>
+                    </div>
+                    <div class="sd-row">
+                      <span class="label">Codigo de cliente</span>
+                      <span class="value" id="successClientCode">--</span>
+                    </div>
+                  </div>
+
+                  <div class="success-actions">
+                    <button class="btn-outline-custom" id="btnViewContract">
+                      <i class="bi bi-file-earmark-text"></i> Ver contrato
+                    </button>
+                    <button class="btn-primary-custom" id="btnNewSaleAgain">
+                      <i class="bi bi-plus-lg"></i> Registrar nueva venta
+                    </button>
+                  </div>
+                </div>
+
+                <div class="wizard-footer" id="step5Footer" style="display:none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar summary (desktop) -->
+          <div class="col-lg-4">
+            <div class="wizard-summary" id="summaryDesktop">
+              <h4><i class="bi bi-receipt" style="color:var(--blue-500);"></i> Resumen de Venta</h4>
+              <div class="summary-row">
+                <span class="label">Cliente</span>
+                <span class="value" id="sumClient">No seleccionado</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Plan</span>
+                <span class="value" id="sumPlan">No seleccionado</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Documento</span>
+                <span class="value" id="sumDoc">Pendiente</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Contrato</span>
+                <span class="value" id="sumContract">Pendiente</span>
+              </div>
+              <div class="summary-total">
+                <span class="label">Total / mes</span>
+                <span class="value" id="sumTotal">$0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── MOBILE BOTTOM BAR ── -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <button class="btn-outline-custom" id="mobilePrev" style="flex:1;justify-content:center;">
+      <i class="bi bi-arrow-left"></i> Anterior
+    </button>
+    <button class="btn-primary-custom" id="mobileNext" style="flex:1;justify-content:center;">
+      Siguiente <i class="bi bi-arrow-right"></i>
+    </button>
+  </div>
+
+  <!-- ── MOBILE FAB ── -->
+  <button class="fab-new-sale" id="fabNewSale" aria-label="Nueva venta">
+    <i class="bi bi-plus-lg"></i>
+  </button>
+
+  <!-- ── QUICK CLIENT MODAL ── -->
+  <div class="modal-overlay" id="quickClientModal">
+    <div class="modal-panel">
+      <div class="modal-header-custom">
+        <h2>Crear Cliente Rapido</h2>
+        <button class="modal-close-btn" id="closeQuickClient"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body-custom">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label-custom">Nombre <span class="req">*</span></label>
+            <input type="text" class="form-input" id="qcNombre" placeholder="Ej: Juan" />
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label-custom">Apellido <span class="req">*</span></label>
+            <input type="text" class="form-input" id="qcApellido" placeholder="Ej: Perez" />
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label-custom">Tipo ID <span class="req">*</span></label>
+            <select class="form-input" id="qcTipoId" style="cursor:pointer;">
+              <option value="CC">Cedula de Ciudadania</option>
+              <option value="CE">Cedula Extranjeria</option>
+              <option value="NIT">NIT</option>
+              <option value="PP">Pasaporte</option>
+            </select>
+          </div>
+          <div class="col-sm-8">
+            <label class="form-label-custom">Numero de Identificacion <span class="req">*</span></label>
+            <input type="text" class="form-input" id="qcNumId" placeholder="Ej: 1023456789" />
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label-custom">Telefono <span class="req">*</span></label>
+            <input type="tel" class="form-input" id="qcTelefono" placeholder="Ej: 3001234567" />
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label-custom">Correo</label>
+            <input type="email" class="form-input" id="qcCorreo" placeholder="correo@ejemplo.com" />
+          </div>
+          <div class="col-12">
+            <label class="form-label-custom">Direccion <span class="req">*</span></label>
+            <input type="text" class="form-input" id="qcDireccion" placeholder="Ej: Calle 45 #12-34, Bogota" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer-custom">
+        <button class="btn-cancel" id="cancelQuickClient">Cancelar</button>
+        <button class="btn-save" id="saveQuickClient">
+          <i class="bi bi-check-lg"></i> Guardar y continuar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast-container">
+    <div class="toast-msg success" id="toast">
+      <i class="bi bi-check-circle-fill"></i>
+      <span id="toastText">Accion exitosa</span>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function () {
+
+      // ── DATA ──
+      var clients = [
+        { id: 1, nombre: 'Ana', apellido: 'Garcia', tipoId: 'CC', numId: '1023456789', telefono: '3001234567', correo: 'ana.garcia@email.com', direccion: 'Calle 80 #12-45, Bogota', codigo: 'CLI-0001', color: '#1e6abf' },
+        { id: 2, nombre: 'Carlos', apellido: 'Rodriguez', tipoId: 'CC', numId: '1045678901', telefono: '3109876543', correo: 'carlos.rod@email.com', direccion: 'Carrera 15 #90-23, Bogota', codigo: 'CLI-0002', color: '#22c55e' },
+        { id: 3, nombre: 'Maria', apellido: 'Lopez', tipoId: 'CE', numId: '8901234567', telefono: '3205551234', correo: 'maria.lopez@email.com', direccion: 'Av 68 #34-56, Medellin', codigo: 'CLI-0003', color: '#f59e0b' },
+        { id: 4, nombre: 'Pedro', apellido: 'Martinez', tipoId: 'CC', numId: '1067890123', telefono: '3157894561', correo: 'pedro.m@email.com', direccion: 'Calle 5 #20-10, Cali', codigo: 'CLI-0004', color: '#8b5cf6' },
+        { id: 5, nombre: 'Laura', apellido: 'Hernandez', tipoId: 'CC', numId: '1089012345', telefono: '3001112233', correo: 'laura.h@email.com', direccion: 'Carrera 7 #50-30, Bogota', codigo: 'CLI-0005', color: '#ef4444' },
+        { id: 6, nombre: 'Diego', apellido: 'Sanchez', tipoId: 'NIT', numId: '900456789-1', telefono: '3174445566', correo: 'diego.s@empresa.com', direccion: 'Zona Industrial, Barranquilla', codigo: 'CLI-0006', color: '#22d3ee' }
+      ];
+
+      var plans = {
+        basico: { nombre: 'Basico', precio: 29, periodo: 'mes' },
+        plus: { nombre: 'Plus', precio: 49, periodo: 'mes' },
+        premium: { nombre: 'Premium', precio: 89, periodo: 'mes' },
+        empresarial: { nombre: 'Empresarial', precio: 149, periodo: 'mes' }
+      };
+
+      var salesData = [
+        { num: 'VTA-00012', cliente: 'Ana Garcia', plan: 'Plus', valor: '$49/mes', fecha: '24/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00011', cliente: 'Carlos Rodriguez', plan: 'Premium', valor: '$89/mes', fecha: '23/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00010', cliente: 'Maria Lopez', plan: 'Basico', valor: '$29/mes', fecha: '22/02/2026', estado: 'Pendiente' },
+        { num: 'VTA-00009', cliente: 'Pedro Martinez', plan: 'Empresarial', valor: '$149/mes', fecha: '21/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00008', cliente: 'Laura Hernandez', plan: 'Plus', valor: '$49/mes', fecha: '20/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00007', cliente: 'Diego Sanchez', plan: 'Premium', valor: '$89/mes', fecha: '19/02/2026', estado: 'Pendiente' },
+        { num: 'VTA-00006', cliente: 'Ana Garcia', plan: 'Basico', valor: '$29/mes', fecha: '18/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00005', cliente: 'Carlos Rodriguez', plan: 'Plus', valor: '$49/mes', fecha: '17/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00004', cliente: 'Maria Lopez', plan: 'Premium', valor: '$89/mes', fecha: '16/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00003', cliente: 'Pedro Martinez', plan: 'Plus', valor: '$49/mes', fecha: '15/02/2026', estado: 'Pendiente' },
+        { num: 'VTA-00002', cliente: 'Laura Hernandez', plan: 'Basico', valor: '$29/mes', fecha: '14/02/2026', estado: 'Cerrada' },
+        { num: 'VTA-00001', cliente: 'Diego Sanchez', plan: 'Empresarial', valor: '$149/mes', fecha: '13/02/2026', estado: 'Cerrada' }
+      ];
+
+      var currentStep = 1;
+      var selectedClient = null;
+      var selectedPlan = null;
+      var fileUploaded = false;
+      var signatureDrawn = false;
+      var termsAccepted = false;
+      var nextClientId = 7;
+      var nextSaleNum = 13;
+
+      // ── SIDEBAR / TOPBAR ──
+      $('#hamburgerBtn').on('click', function () {
+        $('#sidebar').addClass('open');
+        $('#sidebarBackdrop').addClass('show');
+      });
+
+      $('#sidebarBackdrop').on('click', function () {
+        $('#sidebar').removeClass('open');
+        $(this).removeClass('show');
+      });
+
+      $('#userMenuToggle').on('click', function (e) {
+        e.stopPropagation();
+        $('#userDropdown').toggleClass('show');
+      });
+
+      $(document).on('click', function () {
+        $('#userDropdown').removeClass('show');
+      });
+
+      // ── SALES LIST RENDERING ──
+      function renderSalesTable(data) {
+        var html = '';
+        data.forEach(function (s) {
+          var statusClass = s.estado === 'Cerrada' ? 'closed' : 'pending';
+          html += '<tr>' +
+            '<td><strong style="color:var(--gray-900);">' + s.num + '</strong></td>' +
+            '<td>' + s.cliente + '</td>' +
+            '<td>' + s.plan + '</td>' +
+            '<td style="font-weight:600;">' + s.valor + '</td>' +
+            '<td>' + s.fecha + '</td>' +
+            '<td><span class="badge-sale-status ' + statusClass + '"><span class="dot"></span> ' + s.estado + '</span></td>' +
+            '<td style="text-align:center;">' +
+              '<button class="action-btn" title="Ver detalle"><i class="bi bi-eye"></i></button> ' +
+              '<button class="action-btn" title="Descargar contrato"><i class="bi bi-download"></i></button>' +
+            '</td>' +
+          '</tr>';
+        });
+        $('#salesTableBody').html(html);
+
+        // Mobile cards
+        var mobileHtml = '';
+        data.forEach(function (s) {
+          var statusClass = s.estado === 'Cerrada' ? 'closed' : 'pending';
+          mobileHtml += '<div class="sale-card-mobile">' +
+            '<div class="card-top">' +
+              '<strong style="font-size:.88rem;color:var(--gray-900);">' + s.num + '</strong>' +
+              '<span class="badge-sale-status ' + statusClass + '"><span class="dot"></span> ' + s.estado + '</span>' +
+            '</div>' +
+            '<div class="card-info-row"><i class="bi bi-person"></i> ' + s.cliente + '</div>' +
+            '<div class="card-info-row"><i class="bi bi-wifi"></i> ' + s.plan + ' - ' + s.valor + '</div>' +
+            '<div class="card-info-row"><i class="bi bi-calendar3"></i> ' + s.fecha + '</div>' +
+            '<div class="card-actions">' +
+              '<button class="action-btn" style="flex:1;" title="Ver"><i class="bi bi-eye"></i></button>' +
+              '<button class="action-btn" style="flex:1;" title="Descargar"><i class="bi bi-download"></i></button>' +
+            '</div>' +
+          '</div>';
+        });
+        $('#salesMobileCards').html(mobileHtml);
+
+        $('#salesCount').html('<strong>' + data.length + '</strong> ventas encontradas');
+        $('#salesFooterInfo').text('Mostrando 1-' + data.length + ' de ' + data.length + ' ventas');
+      }
+
+      renderSalesTable(salesData);
+
+      // Sales search & filter
+      function filterSales() {
+        var q = ($('#salesSearch').val() || '').toLowerCase();
+        var status = $('#salesStatusFilter').val();
+        var filtered = salesData.filter(function (s) {
+          var matchQ = !q || s.num.toLowerCase().indexOf(q) > -1 || s.cliente.toLowerCase().indexOf(q) > -1;
+          var matchS = !status || s.estado === status;
+          return matchQ && matchS;
+        });
+        renderSalesTable(filtered);
+      }
+
+      $('#salesSearch').on('input', filterSales);
+      $('#salesStatusFilter').on('change', filterSales);
+
+      // ── VIEW TOGGLING ──
+      function showWizard() {
+        $('#viewSalesList').hide();
+        $('#viewWizard').show();
+        $('#fabNewSale').hide();
+        if ($(window).width() < 768) {
+          $('#mobileBottomBar').addClass('wizard-active');
+        }
+        resetWizard();
+      }
+
+      function showList() {
+        $('#viewWizard').hide();
+        $('#viewSalesList').show();
+        $('#fabNewSale').show();
+        $('#mobileBottomBar').removeClass('wizard-active');
+      }
+
+      $('#btnNewSale, #fabNewSale').on('click', showWizard);
+      $('#btnBackToList').on('click', showList);
+
+      // ── WIZARD NAVIGATION ──
+      function goToStep(step) {
+        currentStep = step;
+
+        // Update stepper
+        $('#stepper .stepper-step').each(function () {
+          var s = parseInt($(this).data('step'));
+          $(this).removeClass('active completed');
+          if (s === currentStep) $(this).addClass('active');
+          else if (s < currentStep) $(this).addClass('completed');
+        });
+
+        $('#stepper .stepper-line').each(function () {
+          var l = parseInt($(this).data('line'));
+          if (l < currentStep) $(this).addClass('completed');
+          else $(this).removeClass('completed');
+        });
+
+        // Show panel
+        $('.wizard-step-panel').removeClass('active');
+        $('.wizard-step-panel[data-panel="' + step + '"]').addClass('active');
+
+        // Mobile bottom bar
+        if (step === 1) {
+          $('#mobilePrev').hide();
+        } else {
+          $('#mobilePrev').show();
+        }
+
+        if (step === 5) {
+          $('#mobileBottomBar').removeClass('wizard-active');
+        } else if ($(window).width() < 768) {
+          $('#mobileBottomBar').addClass('wizard-active');
+        }
+
+        // Populate step 5
+        if (step === 5) {
+          var today = new Date();
+          var dd = String(today.getDate()).padStart(2, '0');
+          var mm = String(today.getMonth() + 1).padStart(2, '0');
+          var yyyy = today.getFullYear();
+          $('#cfClient').text(selectedClient ? selectedClient.nombre + ' ' + selectedClient.apellido : '--');
+          $('#cfPlan').text(selectedPlan ? plans[selectedPlan].nombre : '--');
+          $('#cfPrice').text(selectedPlan ? '$' + plans[selectedPlan].precio + '/' + plans[selectedPlan].periodo : '--');
+          $('#cfDate').text(dd + '/' + mm + '/' + yyyy);
+          $('#confirmBody').show();
+          $('#successScreen').removeClass('show');
+        }
+
+        updateSummary();
+      }
+
+      // Nav buttons
+      $('.btn-prev').on('click', function () {
+        var prev = parseInt($(this).data('prev'));
+        goToStep(prev);
+      });
+
+      $('#btnStep1Next').on('click', function () { if (selectedClient) goToStep(2); });
+      $('#btnStep2Next').on('click', function () { if (selectedPlan) goToStep(3); });
+      $('#btnStep3Next').on('click', function () { if (fileUploaded) goToStep(4); });
+      $('#btnStep4Next').on('click', function () { if (signatureDrawn && termsAccepted) goToStep(5); });
+
+      // Mobile nav
+      $('#mobilePrev').on('click', function () {
+        if (currentStep > 1) goToStep(currentStep - 1);
+      });
+
+      $('#mobileNext').on('click', function () {
+        if (currentStep === 1 && selectedClient) goToStep(2);
+        else if (currentStep === 2 && selectedPlan) goToStep(3);
+        else if (currentStep === 3 && fileUploaded) goToStep(4);
+        else if (currentStep === 4 && signatureDrawn && termsAccepted) goToStep(5);
+      });
+
+      // ── STEP 1: CLIENT SEARCH ──
+      $('#wizClientSearch').on('input', function () {
+        var q = $(this).val().toLowerCase().trim();
+        if (q.length < 2) {
+          $('#clientSearchResults').removeClass('show').html('');
+          return;
+        }
+
+        var results = clients.filter(function (c) {
+          return c.nombre.toLowerCase().indexOf(q) > -1 ||
+                 c.apellido.toLowerCase().indexOf(q) > -1 ||
+                 c.numId.indexOf(q) > -1 ||
+                 c.codigo.toLowerCase().indexOf(q) > -1;
+        });
+
+        if (results.length === 0) {
+          $('#clientSearchResults').addClass('show').html(
+            '<div style="padding:1rem;text-align:center;color:var(--gray-500);font-size:.84rem;">' +
+              '<i class="bi bi-search" style="font-size:1.2rem;display:block;margin-bottom:.25rem;"></i> ' +
+              'No se encontraron resultados' +
+            '</div>'
+          );
+          return;
+        }
+
+        var html = '';
+        results.forEach(function (c) {
+          var initials = c.nombre.charAt(0) + c.apellido.charAt(0);
+          html += '<div class="search-result-item" data-client-id="' + c.id + '">' +
+            '<div class="sr-info">' +
+              '<div class="sr-avatar" style="background:' + c.color + ';">' + initials + '</div>' +
+              '<div>' +
+                '<div class="sr-name">' + c.nombre + ' ' + c.apellido + '</div>' +
+                '<div class="sr-id">' + c.tipoId + ' ' + c.numId + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="sr-code">' + c.codigo + '</span>' +
+          '</div>';
+        });
+
+        $('#clientSearchResults').addClass('show').html(html);
+      });
+
+      $(document).on('click', '.search-result-item', function () {
+        var cid = parseInt($(this).data('client-id'));
+        var c = clients.find(function (x) { return x.id === cid; });
+        if (!c) return;
+        selectClient(c);
+      });
+
+      function selectClient(c) {
+        selectedClient = c;
+        var initials = c.nombre.charAt(0) + c.apellido.charAt(0);
+        $('#scAvatar').css('background', c.color).text(initials);
+        $('#scName').text(c.nombre + ' ' + c.apellido);
+        $('#scDetail').text(c.tipoId + ' ' + c.numId + ' | ' + c.codigo);
+        $('#selectedClientCard').addClass('show');
+        $('#wizClientSearch').val('').prop('disabled', true);
+        $('#clientSearchResults').removeClass('show').html('');
+        $('#btnStep1Next').prop('disabled', false);
+        updateSummary();
+      }
+
+      $('#btnRemoveClient').on('click', function () {
+        selectedClient = null;
+        $('#selectedClientCard').removeClass('show');
+        $('#wizClientSearch').val('').prop('disabled', false).focus();
+        $('#btnStep1Next').prop('disabled', true);
+        updateSummary();
+      });
+
+      $(document).on('click', function (e) {
+        if (!$(e.target).closest('.search-client-box').length) {
+          $('#clientSearchResults').removeClass('show');
+        }
+      });
+
+      // ── QUICK CLIENT MODAL ──
+      $('#btnQuickClient').on('click', function () {
+        $('#quickClientModal').addClass('show');
+      });
+
+      $('#closeQuickClient, #cancelQuickClient').on('click', function () {
+        $('#quickClientModal').removeClass('show');
+      });
+
+      $('#quickClientModal').on('click', function (e) {
+        if ($(e.target).is('#quickClientModal')) $(this).removeClass('show');
+      });
+
+      $('#saveQuickClient').on('click', function () {
+        var n = $('#qcNombre').val().trim();
+        var a = $('#qcApellido').val().trim();
+        var tId = $('#qcTipoId').val();
+        var nId = $('#qcNumId').val().trim();
+        var tel = $('#qcTelefono').val().trim();
+        var dir = $('#qcDireccion').val().trim();
+
+        if (!n || !a || !nId || !tel || !dir) {
+          showToast('Complete todos los campos obligatorios');
+          return;
+        }
+
+        var colors = ['#1e6abf', '#22c55e', '#f59e0b', '#8b5cf6', '#ef4444', '#22d3ee'];
+        var newClient = {
+          id: nextClientId++,
+          nombre: n,
+          apellido: a,
+          tipoId: tId,
+          numId: nId,
+          telefono: tel,
+          correo: $('#qcCorreo').val().trim(),
+          direccion: dir,
+          codigo: 'CLI-' + String(nextClientId).padStart(4, '0'),
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+
+        clients.push(newClient);
+        selectClient(newClient);
+        $('#quickClientModal').removeClass('show');
+        $('#qcNombre, #qcApellido, #qcNumId, #qcTelefono, #qcCorreo, #qcDireccion').val('');
+        showToast('Cliente creado exitosamente');
+      });
+
+      // ── STEP 2: PLAN SELECTION ──
+      $(document).on('click', '.plan-card', function () {
+        var planKey = $(this).data('plan');
+        selectedPlan = planKey;
+
+        $('.plan-card').removeClass('selected');
+        $(this).addClass('selected');
+        $('#btnStep2Next').prop('disabled', false);
+        updateSummary();
+      });
+
+      // ── STEP 3: FILE UPLOAD ──
+      var $dropzone = $('#dropzone');
+      var $fileInput = $('#fileInput');
+
+      $dropzone.on('click', function () { $fileInput.trigger('click'); });
+      $('#browseLink').on('click', function (e) { e.stopPropagation(); $fileInput.trigger('click'); });
+
+      $dropzone.on('dragover', function (e) {
+        e.preventDefault(); $(this).addClass('dragover');
+      }).on('dragleave drop', function (e) {
+        e.preventDefault(); $(this).removeClass('dragover');
+        if (e.type === 'drop') {
+          var files = e.originalEvent.dataTransfer.files;
+          if (files.length) handleFile(files[0]);
+        }
+      });
+
+      $fileInput.on('change', function () {
+        if (this.files.length) handleFile(this.files[0]);
+      });
+
+      function handleFile(file) {
+        if (file.type !== 'application/pdf') {
+          showToast('Solo se permiten archivos PDF');
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('El archivo excede los 5MB');
+          return;
+        }
+
+        fileUploaded = true;
+        var sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+        $('#uploadedFileName').text(file.name);
+        $('#uploadedFileSize').text(sizeMB + ' MB');
+        $('#uploadedFile').addClass('show');
+        $dropzone.hide();
+        $('#btnStep3Next').prop('disabled', false);
+        updateSummary();
+      }
+
+      $('#btnRemoveFile').on('click', function () {
+        fileUploaded = false;
+        $('#uploadedFile').removeClass('show');
+        $dropzone.show();
+        $fileInput.val('');
+        $('#btnStep3Next').prop('disabled', true);
+        updateSummary();
+      });
+
+      // ── STEP 4: SIGNATURE CANVAS ──
+      var canvas = document.getElementById('signatureCanvas');
+      var ctx = canvas.getContext('2d');
+      var isDrawing = false;
+
+      function resizeCanvas() {
+        var wrapper = canvas.parentElement;
+        canvas.width = wrapper.clientWidth;
+        canvas.height = 180;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      }
+
+      resizeCanvas();
+      $(window).on('resize', resizeCanvas);
+
+      function getPos(e) {
+        var rect = canvas.getBoundingClientRect();
+        var touch = e.touches ? e.touches[0] : e;
+        return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+      }
+
+      canvas.addEventListener('mousedown', function (e) { startDraw(e); });
+      canvas.addEventListener('mousemove', function (e) { draw(e); });
+      canvas.addEventListener('mouseup', stopDraw);
+      canvas.addEventListener('mouseleave', stopDraw);
+      canvas.addEventListener('touchstart', function (e) { e.preventDefault(); startDraw(e); }, { passive: false });
+      canvas.addEventListener('touchmove', function (e) { e.preventDefault(); draw(e); }, { passive: false });
+      canvas.addEventListener('touchend', stopDraw);
+
+      function startDraw(e) {
+        isDrawing = true;
+        var pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        $('#sigPlaceholder').addClass('hidden');
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        var pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        signatureDrawn = true;
+        checkStep4();
+      }
+
+      function stopDraw() { isDrawing = false; }
+
+      $('#btnClearSig').on('click', function () {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        signatureDrawn = false;
+        $('#sigPlaceholder').removeClass('hidden');
+        checkStep4();
+        updateSummary();
+      });
+
+      $('#termsCheck').on('change', function () {
+        termsAccepted = $(this).is(':checked');
+        checkStep4();
+        updateSummary();
+      });
+
+      function checkStep4() {
+        var ok = signatureDrawn && termsAccepted;
+        $('#btnStep4Next').prop('disabled', !ok);
+        if (signatureDrawn) {
+          $('#sigNotice').css('color', 'var(--green-500)').html('<i class="bi bi-check-circle-fill"></i> Firma registrada');
+        } else {
+          $('#sigNotice').css('color', 'var(--amber-500)').html('<i class="bi bi-exclamation-triangle-fill"></i> Firma obligatoria para continuar');
+        }
+      }
+
+      // ── STEP 5: CLOSE SALE ──
+      $('#btnCloseSale').on('click', function () {
+        var $btn = $(this);
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Procesando...');
+
+        setTimeout(function () {
+          var saleNum = 'VTA-' + String(nextSaleNum).padStart(5, '0');
+          nextSaleNum++;
+
+          // Add to sales data
+          var today = new Date();
+          var dd = String(today.getDate()).padStart(2, '0');
+          var mm = String(today.getMonth() + 1).padStart(2, '0');
+          var yyyy = today.getFullYear();
+
+          salesData.unshift({
+            num: saleNum,
+            cliente: selectedClient.nombre + ' ' + selectedClient.apellido,
+            plan: plans[selectedPlan].nombre,
+            valor: '$' + plans[selectedPlan].precio + '/' + plans[selectedPlan].periodo,
+            fecha: dd + '/' + mm + '/' + yyyy,
+            estado: 'Cerrada'
+          });
+
+          // Show success
+          $('#confirmBody').hide();
+          $('#successSaleNum').text(saleNum);
+          $('#successClientCode').text(selectedClient.codigo);
+          $('#successScreen').addClass('show');
+          $btn.html('<i class="bi bi-check2-circle"></i> Cerrar Venta').prop('disabled', false);
+        }, 1500);
+      });
+
+      $('#btnNewSaleAgain').on('click', function () {
+        showWizard();
+      });
+
+      $('#btnViewContract').on('click', function () {
+        showToast('Contrato descargado (simulado)');
+      });
+
+      // ── SUMMARY UPDATE ──
+      function updateSummary() {
+        var clientText = selectedClient ? selectedClient.nombre + ' ' + selectedClient.apellido : 'No seleccionado';
+        var planText = selectedPlan ? plans[selectedPlan].nombre : 'No seleccionado';
+        var docText = fileUploaded ? 'Cargado' : 'Pendiente';
+        var contractText = (signatureDrawn && termsAccepted) ? 'Firmado' : 'Pendiente';
+        var total = selectedPlan ? '$' + plans[selectedPlan].precio : '$0';
+
+        $('#sumClient').text(clientText).css('color', selectedClient ? 'var(--gray-900)' : 'var(--gray-400)');
+        $('#sumPlan').text(planText).css('color', selectedPlan ? 'var(--gray-900)' : 'var(--gray-400)');
+        $('#sumDoc').text(docText).css('color', fileUploaded ? 'var(--green-500)' : 'var(--gray-400)');
+        $('#sumContract').text(contractText).css('color', (signatureDrawn && termsAccepted) ? 'var(--green-500)' : 'var(--gray-400)');
+        $('#sumTotal').text(total);
+      }
+
+      // ── RESET WIZARD ──
+      function resetWizard() {
+        currentStep = 1;
+        selectedClient = null;
+        selectedPlan = null;
+        fileUploaded = false;
+        signatureDrawn = false;
+        termsAccepted = false;
+
+        goToStep(1);
+
+        // Reset UI
+        $('#selectedClientCard').removeClass('show');
+        $('#wizClientSearch').val('').prop('disabled', false);
+        $('.plan-card').removeClass('selected');
+        $('#uploadedFile').removeClass('show');
+        $dropzone.show();
+        $fileInput.val('');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        $('#sigPlaceholder').removeClass('hidden');
+        $('#termsCheck').prop('checked', false);
+        $('#btnStep1Next, #btnStep2Next, #btnStep3Next, #btnStep4Next').prop('disabled', true);
+        $('#confirmBody').show();
+        $('#successScreen').removeClass('show');
+        $('#btnCloseSale').html('<i class="bi bi-check2-circle"></i> Cerrar Venta').prop('disabled', false);
+
+        updateSummary();
+      }
+
+      // ── TOAST ──
+      function showToast(msg) {
+        $('#toastText').text(msg);
+        $('#toast').addClass('show');
+        setTimeout(function () { $('#toast').removeClass('show'); }, 3000);
+      }
+
+      // ── RESPONSIVE HANDLING ──
+      $(window).on('resize', function () {
+        if ($(window).width() >= 768) {
+          $('#mobileBottomBar').removeClass('wizard-active');
+        } else if ($('#viewWizard').is(':visible') && currentStep < 5) {
+          $('#mobileBottomBar').addClass('wizard-active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

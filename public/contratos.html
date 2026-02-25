@@ -1,0 +1,2719 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pacific Telecom - Contratos</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── Palette (matches dashboard, login, clientes, ventas) ── */
+      :root {
+        --blue-900: #0a1628;
+        --blue-800: #0f2440;
+        --blue-700: #143562;
+        --blue-600: #1a4b8c;
+        --blue-500: #1e6abf;
+        --blue-400: #3b8de0;
+        --blue-300: #6eb1f0;
+        --cyan-400: #22d3ee;
+        --gray-50: #f8fafc;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --gray-400: #94a3b8;
+        --gray-500: #64748b;
+        --gray-600: #475569;
+        --gray-700: #334155;
+        --gray-900: #0f172a;
+        --white: #ffffff;
+        --red-500: #ef4444;
+        --red-50: #fef2f2;
+        --green-500: #22c55e;
+        --green-50: #f0fdf4;
+        --amber-500: #f59e0b;
+        --amber-50: #fffbeb;
+        --sidebar-width: 260px;
+        --topbar-height: 64px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: var(--gray-50);
+        color: var(--gray-900);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── SIDEBAR ── */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: linear-gradient(
+          180deg,
+          var(--blue-900) 0%,
+          var(--blue-800) 100%
+        );
+        z-index: 1040;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-brand {
+        padding: 1.5rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .sidebar-brand-logo {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .sidebar-brand-logo svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .sidebar-brand-text h2 {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--white);
+        margin: 0;
+        letter-spacing: 0.02em;
+      }
+
+      .sidebar-brand-text p {
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 0;
+        margin-top: 2px;
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        padding: 1rem 0;
+        overflow-y: auto;
+      }
+
+      .sidebar-nav-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.35);
+        padding: 0.5rem 1.25rem 0.4rem;
+      }
+
+      .sidebar-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0.65rem 1.25rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        transition: all 0.2s;
+        cursor: pointer;
+        border-left: 3px solid transparent;
+        margin: 1px 0;
+      }
+
+      .sidebar-nav-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .sidebar-nav-item.active {
+        background: rgba(30, 106, 191, 0.35);
+        color: var(--white);
+        border-left-color: var(--cyan-400);
+      }
+
+      .sidebar-nav-item i {
+        font-size: 1.1rem;
+        width: 22px;
+        text-align: center;
+      }
+
+      .sidebar-nav-item .badge-web {
+        margin-left: auto;
+        font-size: 0.6rem;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(34, 211, 238, 0.15);
+        color: var(--cyan-400);
+      }
+
+      .sidebar-footer {
+        padding: 1rem 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .sidebar-footer .sidebar-nav-item {
+        padding: 0.6rem 0;
+        border-left: none;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .sidebar-footer .sidebar-nav-item:hover {
+        color: var(--red-500);
+        background: transparent;
+      }
+
+      /* ── TOPBAR ── */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: var(--sidebar-width);
+        right: 0;
+        height: var(--topbar-height);
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-200);
+        display: flex;
+        align-items: center;
+        padding: 0 1.5rem;
+        z-index: 1030;
+        transition: left 0.3s ease;
+      }
+
+      .topbar-hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.4rem;
+        color: var(--gray-700);
+        cursor: pointer;
+        margin-right: 0.75rem;
+        padding: 4px;
+      }
+
+      .topbar-search {
+        flex: 1;
+        max-width: 420px;
+        position: relative;
+      }
+      .topbar-search i {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-400);
+        font-size: 0.95rem;
+      }
+
+      .topbar-search input {
+        width: 100%;
+        padding: 0.55rem 0.9rem 0.55rem 2.5rem;
+        border: 1.5px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 0.85rem;
+        background: var(--gray-50);
+        color: var(--gray-900);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        font-family: inherit;
+      }
+
+      .topbar-search input:focus {
+        outline: none;
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 3px rgba(30, 106, 191, 0.1);
+        background: var(--white);
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+
+      .topbar-icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1.5px solid var(--gray-200);
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: relative;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        color: var(--gray-600);
+      }
+
+      .topbar-icon-btn:hover {
+        border-color: var(--gray-300);
+        background: var(--gray-50);
+      }
+      .topbar-icon-btn i {
+        font-size: 1.1rem;
+      }
+
+      .topbar-icon-btn .notif-dot {
+        position: absolute;
+        top: 7px;
+        right: 7px;
+        width: 8px;
+        height: 8px;
+        background: var(--red-500);
+        border-radius: 50%;
+        border: 2px solid var(--white);
+      }
+
+      .topbar-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: 8px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 10px;
+        transition: background 0.2s;
+        position: relative;
+      }
+
+      .topbar-user:hover {
+        background: var(--gray-50);
+      }
+
+      .topbar-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .topbar-user-info {
+        line-height: 1.2;
+      }
+      .topbar-user-info .name {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+      .topbar-user-info .role {
+        font-size: 0.7rem;
+        color: var(--gray-500);
+      }
+      .topbar-user .bi-chevron-down {
+        font-size: 0.7rem;
+        color: var(--gray-400);
+      }
+
+      .user-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 8px;
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        min-width: 180px;
+        padding: 0.4rem;
+        display: none;
+        z-index: 1050;
+      }
+
+      .user-dropdown.show {
+        display: block;
+      }
+
+      .user-dropdown a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.83rem;
+        color: var(--gray-700);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.15s;
+      }
+
+      .user-dropdown a:hover {
+        background: var(--gray-50);
+      }
+      .user-dropdown a.logout {
+        color: var(--red-500);
+      }
+
+      /* ── MAIN CONTENT ── */
+      .main-content {
+        margin-left: var(--sidebar-width);
+        padding-top: var(--topbar-height);
+        min-height: 100vh;
+        transition: margin-left 0.3s ease;
+      }
+
+      .content-body {
+        padding: 1.5rem;
+      }
+
+      /* ── PAGE HEADER ── */
+      .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+
+      .page-header-left h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 0.25rem;
+      }
+
+      .page-header-left p {
+        font-size: 0.88rem;
+        color: var(--gray-500);
+        margin: 0;
+      }
+
+      /* ── KPI CARDS ── */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .kpi-card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 14px;
+        padding: 1.25rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        transition: box-shadow 0.2s;
+      }
+
+      .kpi-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+
+      .kpi-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .kpi-icon.green {
+        background: var(--green-50);
+        color: var(--green-500);
+      }
+      .kpi-icon.amber {
+        background: var(--amber-50);
+        color: var(--amber-500);
+      }
+      .kpi-icon.red {
+        background: var(--red-50);
+        color: var(--red-500);
+      }
+
+      .kpi-info {
+        flex: 1;
+      }
+      .kpi-info .kpi-label {
+        font-size: 0.76rem;
+        color: var(--gray-500);
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .kpi-info .kpi-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--gray-900);
+        line-height: 1;
+      }
+      .kpi-info .kpi-sub {
+        font-size: 0.72rem;
+        color: var(--gray-400);
+        margin-top: 4px;
+      }
+
+      /* ── FILTER BAR ── */
+      .filter-bar {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+
+      .filter-bar .search-box {
+        flex: 1;
+        min-width: 240px;
+        position: relative;
+      }
+
+      .filter-bar .search-box i {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-400);
+        font-size: 0.9rem;
+      }
+
+      .filter-bar .search-box input {
+        width: 100%;
+        padding: 0.55rem 0.9rem 0.55rem 2.4rem;
+        border: 1.5px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 0.84rem;
+        background: var(--gray-50);
+        color: var(--gray-900);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        font-family: inherit;
+      }
+
+      .filter-bar .search-box input:focus {
+        outline: none;
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 3px rgba(30, 106, 191, 0.1);
+        background: var(--white);
+      }
+
+      .filter-select {
+        padding: 0.55rem 0.9rem;
+        border: 1.5px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 0.84rem;
+        background: var(--white);
+        color: var(--gray-700);
+        cursor: pointer;
+        font-family: inherit;
+        transition: border-color 0.2s;
+      }
+
+      .filter-select:focus {
+        outline: none;
+        border-color: var(--blue-500);
+      }
+
+      .filter-date {
+        padding: 0.55rem 0.9rem;
+        border: 1.5px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 0.84rem;
+        background: var(--white);
+        color: var(--gray-700);
+        cursor: pointer;
+        font-family: inherit;
+        transition: border-color 0.2s;
+      }
+
+      .filter-date:focus {
+        outline: none;
+        border-color: var(--blue-500);
+      }
+
+      /* ── TABLE CARD ── */
+      .table-card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .contracts-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      .contracts-table thead th {
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--gray-500);
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--gray-50);
+        white-space: nowrap;
+      }
+
+      .contracts-table tbody td {
+        font-size: 0.83rem;
+        color: var(--gray-700);
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--gray-100);
+        vertical-align: middle;
+      }
+
+      .contracts-table tbody tr {
+        transition: background 0.15s;
+        cursor: pointer;
+      }
+      .contracts-table tbody tr:hover {
+        background: rgba(30, 106, 191, 0.03);
+      }
+      .contracts-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .contract-num {
+        font-weight: 700;
+        color: var(--blue-500);
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+      }
+
+      .badge-contract-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 50px;
+      }
+
+      .badge-contract-status .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+
+      .badge-contract-status.activo {
+        background: var(--green-50);
+        color: var(--green-500);
+      }
+      .badge-contract-status.activo .dot {
+        background: var(--green-500);
+      }
+
+      .badge-contract-status.proximo {
+        background: var(--amber-50);
+        color: var(--amber-500);
+      }
+      .badge-contract-status.proximo .dot {
+        background: var(--amber-500);
+      }
+
+      .badge-contract-status.vencido {
+        background: var(--red-50);
+        color: var(--red-500);
+      }
+      .badge-contract-status.vencido .dot {
+        background: var(--red-500);
+      }
+
+      .action-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1.5px solid var(--gray-200);
+        background: var(--white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s;
+        color: var(--gray-500);
+        font-size: 0.9rem;
+      }
+
+      .action-btn:hover {
+        border-color: var(--blue-500);
+        color: var(--blue-500);
+        background: rgba(30, 106, 191, 0.04);
+      }
+      .action-btn.download:hover {
+        border-color: var(--green-500);
+        color: var(--green-500);
+        background: var(--green-50);
+      }
+
+      .table-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-top: 1px solid var(--gray-100);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .table-footer-info {
+        font-size: 0.82rem;
+        color: var(--gray-500);
+      }
+
+      .pagination-btns {
+        display: flex;
+        gap: 4px;
+      }
+
+      .pagination-btns button {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1.5px solid var(--gray-200);
+        background: var(--white);
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--gray-600);
+        transition: all 0.15s;
+        font-family: inherit;
+      }
+
+      .pagination-btns button:hover:not(:disabled) {
+        border-color: var(--blue-500);
+        color: var(--blue-500);
+      }
+      .pagination-btns button.active-page {
+        background: var(--blue-500);
+        color: var(--white);
+        border-color: var(--blue-500);
+      }
+      .pagination-btns button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      /* ── DETAIL OVERLAY (side panel) ── */
+      .detail-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 22, 42, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1060;
+        display: none;
+        justify-content: flex-end;
+      }
+
+      .detail-overlay.show {
+        display: flex;
+      }
+
+      .detail-panel {
+        width: 100%;
+        max-width: 720px;
+        height: 100vh;
+        background: var(--white);
+        overflow-y: auto;
+        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+        animation: panelSlideIn 0.3s ease;
+      }
+
+      @keyframes panelSlideIn {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--white);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+
+      .detail-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0;
+        color: var(--gray-900);
+      }
+
+      .detail-close-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1.5px solid var(--gray-200);
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--gray-500);
+        font-size: 1.1rem;
+        transition: all 0.15s;
+      }
+
+      .detail-close-btn:hover {
+        border-color: var(--gray-300);
+        background: var(--gray-50);
+      }
+
+      .detail-body {
+        padding: 1.5rem;
+      }
+
+      /* Contract info section */
+      .contract-highlight {
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+        color: var(--white);
+        border-radius: 14px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .contract-highlight .ch-number {
+        font-size: 1.4rem;
+        font-weight: 800;
+        font-family: "Courier New", monospace;
+        letter-spacing: 0.03em;
+      }
+
+      .contract-highlight .ch-badge {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .contract-highlight .ch-badge.activo {
+        background: rgba(34, 197, 94, 0.25);
+        color: #bbf7d0;
+      }
+      .contract-highlight .ch-badge.proximo {
+        background: rgba(245, 158, 11, 0.3);
+        color: #fef3c7;
+      }
+      .contract-highlight .ch-badge.vencido {
+        background: rgba(239, 68, 68, 0.3);
+        color: #fecaca;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-item {
+        background: var(--gray-50);
+        border: 1px solid var(--gray-100);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+      }
+
+      .info-item .info-label {
+        font-size: 0.72rem;
+        color: var(--gray-500);
+        font-weight: 500;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .info-item .info-value {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      /* PDF Viewer */
+      .pdf-viewer-card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+      }
+
+      .pdf-viewer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--gray-50);
+      }
+
+      .pdf-viewer-header h3 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin: 0;
+        color: var(--gray-900);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pdf-viewer-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-pdf-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: inherit;
+        border: 1.5px solid var(--gray-200);
+        background: var(--white);
+        color: var(--gray-700);
+      }
+
+      .btn-pdf-action:hover {
+        border-color: var(--blue-500);
+        color: var(--blue-500);
+      }
+      .btn-pdf-action.primary {
+        background: var(--blue-500);
+        color: var(--white);
+        border-color: var(--blue-500);
+      }
+      .btn-pdf-action.primary:hover {
+        background: var(--blue-600);
+      }
+
+      .pdf-viewer-body {
+        height: 400px;
+        overflow-y: auto;
+        padding: 2rem;
+        background: var(--gray-50);
+      }
+
+      .pdf-content {
+        max-width: 560px;
+        margin: 0 auto;
+        background: var(--white);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        border-radius: 4px;
+        padding: 3rem 2.5rem;
+        font-size: 0.82rem;
+        line-height: 1.7;
+        color: var(--gray-700);
+      }
+
+      .pdf-content .pdf-logo {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--blue-500);
+      }
+
+      .pdf-content .pdf-logo h4 {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--blue-600);
+        letter-spacing: 0.04em;
+        margin: 0;
+      }
+
+      .pdf-content .pdf-logo p {
+        font-size: 0.7rem;
+        color: var(--gray-500);
+        margin: 0;
+      }
+
+      .pdf-content h5 {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 1.5rem 0 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .pdf-content .clause {
+        margin-bottom: 0.75rem;
+      }
+      .pdf-content .clause strong {
+        color: var(--gray-900);
+      }
+
+      .pdf-content .signature-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+      }
+
+      .pdf-content .sig-block {
+        flex: 1;
+        text-align: center;
+      }
+
+      .pdf-content .sig-block .sig-line {
+        border-top: 1px solid var(--gray-400);
+        margin-top: 2.5rem;
+        padding-top: 0.5rem;
+        font-size: 0.72rem;
+        color: var(--gray-500);
+      }
+
+      /* Signature section */
+      .signature-section {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .signature-section h3 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin: 0 0 1rem;
+        color: var(--gray-900);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .signature-display {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .signature-canvas-wrapper {
+        width: 220px;
+        height: 100px;
+        border: 2px dashed var(--gray-200);
+        border-radius: 12px;
+        background: var(--gray-50);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .signature-canvas-wrapper.signed {
+        border-color: var(--green-500);
+        border-style: solid;
+        background: var(--white);
+      }
+
+      .signature-canvas-wrapper canvas {
+        width: 100%;
+        height: 100%;
+      }
+
+      .signature-meta {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .signature-meta .sig-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .signature-meta .sig-status.signed {
+        color: var(--green-500);
+      }
+      .signature-meta .sig-status.pending {
+        color: var(--amber-500);
+      }
+
+      .signature-meta .sig-date {
+        font-size: 0.78rem;
+        color: var(--gray-500);
+      }
+
+      /* Related tabs */
+      .related-section {
+        margin-top: 1.5rem;
+      }
+
+      .related-tabs {
+        display: flex;
+        gap: 4px;
+        border-bottom: 2px solid var(--gray-200);
+        margin-bottom: 1rem;
+      }
+
+      .related-tab-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--gray-500);
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+
+      .related-tab-btn:hover {
+        color: var(--gray-700);
+      }
+
+      .related-tab-btn.active {
+        color: var(--blue-500);
+        border-bottom-color: var(--blue-500);
+      }
+
+      .related-tab-pane {
+        display: none;
+      }
+      .related-tab-pane.active {
+        display: block;
+      }
+
+      .mini-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.82rem;
+      }
+
+      .mini-table th {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--gray-500);
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--gray-50);
+      }
+
+      .mini-table td {
+        padding: 0.6rem 0.75rem;
+        color: var(--gray-700);
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .mini-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: var(--gray-400);
+        font-size: 0.85rem;
+      }
+
+      .empty-state i {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      /* ── TOAST ── */
+      .toast-container {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1100;
+      }
+
+      .toast-msg {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        padding: 0.75rem 1.25rem;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        animation: toastIn 0.3s ease;
+        color: var(--white);
+      }
+
+      .toast-msg.success {
+        background: var(--green-500);
+      }
+      .toast-msg.error {
+        background: var(--red-500);
+      }
+      .toast-msg.show {
+        display: flex;
+      }
+
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── MOBILE CARDS ── */
+      .mobile-cards {
+        display: none;
+      }
+
+      .contract-card-mobile {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: 14px;
+        padding: 1.15rem;
+        margin-bottom: 0.75rem;
+        cursor: pointer;
+        transition: box-shadow 0.2s;
+      }
+
+      .contract-card-mobile:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+
+      .ccm-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+
+      .ccm-number {
+        font-weight: 700;
+        color: var(--blue-500);
+        font-family: "Courier New", monospace;
+        font-size: 0.88rem;
+      }
+
+      .ccm-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        font-size: 0.78rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .ccm-body .ccm-label {
+        color: var(--gray-500);
+      }
+      .ccm-body .ccm-value {
+        color: var(--gray-900);
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .ccm-footer {
+        display: flex;
+        gap: 8px;
+      }
+
+      .ccm-btn {
+        flex: 1;
+        padding: 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border-radius: 8px;
+        border: 1.5px solid var(--gray-200);
+        background: var(--white);
+        color: var(--gray-700);
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .ccm-btn.primary {
+        background: var(--blue-500);
+        color: var(--white);
+        border-color: var(--blue-500);
+      }
+      .ccm-btn:hover {
+        opacity: 0.85;
+      }
+
+      /* ── BACKDROP ── */
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1035;
+        display: none;
+      }
+
+      .sidebar-backdrop.show {
+        display: block;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 991px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .topbar {
+          left: 0;
+        }
+        .topbar-hamburger {
+          display: flex;
+        }
+        .main-content {
+          margin-left: 0;
+        }
+
+        .kpi-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar-user-info {
+          display: none;
+        }
+        .topbar-user .bi-chevron-down {
+          display: none;
+        }
+
+        .filter-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .filter-bar .search-box {
+          min-width: auto;
+        }
+
+        .contracts-table {
+          display: none;
+        }
+        .table-footer.desktop-only {
+          display: none;
+        }
+        .mobile-cards {
+          display: block;
+        }
+
+        .detail-panel {
+          max-width: 100%;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .pdf-viewer-body {
+          height: 300px;
+          padding: 1rem;
+        }
+        .pdf-content {
+          padding: 2rem 1.5rem;
+        }
+
+        .signature-display {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .content-body {
+          padding: 1rem;
+        }
+        .page-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .pdf-viewer-actions {
+          flex-wrap: wrap;
+        }
+        .contract-highlight {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── SIDEBAR ── -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-logo">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="8" fill="#22d3ee" />
+            <circle
+              cx="20"
+              cy="20"
+              r="16"
+              stroke="#22d3ee"
+              stroke-width="1"
+              fill="none"
+              opacity=".3"
+            />
+            <line
+              x1="20"
+              y1="4"
+              x2="20"
+              y2="10"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <line
+              x1="36"
+              y1="20"
+              x2="30"
+              y2="20"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <line
+              x1="20"
+              y1="36"
+              x2="20"
+              y2="30"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <line
+              x1="4"
+              y1="20"
+              x2="10"
+              y2="20"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <h2>PACIFIC TELECOM</h2>
+          <p>Gestion Comercial</p>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="sidebar-nav-label">Principal</div>
+        <a href="dashboard.html" class="sidebar-nav-item">
+          <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+        <a href="clientes.html" class="sidebar-nav-item">
+          <i class="bi bi-people-fill"></i> Clientes
+        </a>
+        <a href="ventas.html" class="sidebar-nav-item">
+          <i class="bi bi-cart-check-fill"></i> Ventas
+        </a>
+        <a href="contratos.html" class="sidebar-nav-item active">
+          <i class="bi bi-file-earmark-text-fill"></i> Contratos
+        </a>
+
+        <div class="sidebar-nav-label" style="margin-top: 0.5rem">
+          Administracion
+        </div>
+        <a href="#" class="sidebar-nav-item">
+          <i class="bi bi-wifi"></i> Planes
+          <span class="badge-web">WEB</span>
+        </a>
+        <a href="#" class="sidebar-nav-item">
+          <i class="bi bi-person-badge-fill"></i> Empleados
+          <span class="badge-web">WEB</span>
+        </a>
+        <a href="#" class="sidebar-nav-item">
+          <i class="bi bi-receipt"></i> Facturas
+          <span class="badge-web">WEB</span>
+        </a>
+
+        <!-- <div class="sidebar-nav-label" style="margin-top: 0.5rem">Analisis</div>
+        <a href="#" class="sidebar-nav-item">
+          <i class="bi bi-bar-chart-line-fill"></i> Reportes
+        </a>
+        <a href="#" class="sidebar-nav-item">
+          <i class="bi bi-gear-fill"></i> Configuracion
+        </a> -->
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-nav-item">
+          <i class="bi bi-box-arrow-left"></i> Cerrar sesion
+        </a>
+      </div>
+    </nav>
+
+    <!-- ── TOPBAR ── -->
+    <header class="topbar" id="topbar">
+      <button
+        class="topbar-hamburger"
+        id="hamburgerBtn"
+        aria-label="Abrir menu"
+      >
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div class="topbar-search">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          placeholder="Buscar contrato, cliente o plan..."
+          aria-label="Busqueda global"
+        />
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" aria-label="Notificaciones">
+          <i class="bi bi-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="topbar-icon-btn" aria-label="Mensajes">
+          <i class="bi bi-chat-dots"></i>
+        </button>
+
+        <div class="topbar-user" id="userMenuBtn">
+          <div class="topbar-avatar">CM</div>
+          <div class="topbar-user-info">
+            <div class="name">Carlos Mendoza</div>
+            <div class="role">Supervisor</div>
+          </div>
+          <i class="bi bi-chevron-down"></i>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="#"><i class="bi bi-person"></i> Mi perfil</a>
+            <a href="#"><i class="bi bi-gear"></i> Configuracion</a>
+            <a href="login.html" class="logout"
+              ><i class="bi bi-box-arrow-left"></i> Cerrar sesion</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── SIDEBAR BACKDROP (mobile) ── -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+      <div class="content-body">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>Contratos</h1>
+            <p>Gestion y seguimiento de contratos de servicio</p>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar por cliente, numero de contrato o plan..."
+            />
+          </div>
+          <select class="filter-select" id="filterStatus">
+            <option value="">Todos los estados</option>
+            <option value="Activo">Activo</option>
+            <option value="Proximo a vencer">Proximo a vencer</option>
+            <option value="Vencido">Vencido</option>
+          </select>
+          <select class="filter-select" id="filterPlan">
+            <option value="">Todos los planes</option>
+            <option value="Fibra 100 Mbps">Fibra 100 Mbps</option>
+            <option value="Fibra 200 Mbps">Fibra 200 Mbps</option>
+            <option value="Fibra 500 Mbps">Fibra 500 Mbps</option>
+            <option value="Empresarial 1 Gbps">Empresarial 1 Gbps</option>
+            <option value="Movil Ilimitado">Movil Ilimitado</option>
+          </select>
+          <input
+            type="date"
+            class="filter-date"
+            id="filterDateFrom"
+            title="Fecha inicio desde"
+          />
+          <input
+            type="date"
+            class="filter-date"
+            id="filterDateTo"
+            title="Fecha inicio hasta"
+          />
+        </div>
+
+        <!-- Table Card -->
+        <div class="table-card">
+          <table class="contracts-table" id="contractsTable">
+            <thead>
+              <tr>
+                <th>N. Contrato</th>
+                <th>Cliente</th>
+                <th>Plan</th>
+                <th>Fecha Inicio</th>
+                <th>Fecha Vencimiento</th>
+                <th>Estado</th>
+                <th style="text-align: center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+
+          <!-- Mobile Cards -->
+          <div class="mobile-cards" id="mobileCards">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="table-footer desktop-only">
+            <div class="table-footer-info" id="footerInfo"></div>
+            <div class="pagination-btns" id="paginationBtns"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── DETAIL OVERLAY ── -->
+    <div class="detail-overlay" id="detailOverlay">
+      <div class="detail-panel">
+        <div class="detail-header">
+          <h2>
+            <i
+              class="bi bi-file-earmark-text"
+              style="color: var(--blue-500); margin-right: 6px"
+            ></i>
+            Detalle del Contrato
+          </h2>
+          <button class="detail-close-btn" id="detailCloseBtn">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="detail-body" id="detailBody">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOAST ── -->
+    <div class="toast-container">
+      <div class="toast-msg" id="toastMsg">
+        <i class="bi bi-check-circle-fill"></i>
+        <span id="toastText"></span>
+      </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      $(function () {
+        /* ── SIDEBAR / TOPBAR ── */
+        $("#hamburgerBtn").on("click", function () {
+          $("#sidebar").addClass("open");
+          $("#sidebarBackdrop").addClass("show");
+        });
+
+        $("#sidebarBackdrop").on("click", function () {
+          $("#sidebar").removeClass("open");
+          $(this).removeClass("show");
+        });
+
+        $("#userMenuBtn").on("click", function (e) {
+          e.stopPropagation();
+          $("#userDropdown").toggleClass("show");
+        });
+
+        $(document).on("click", function () {
+          $("#userDropdown").removeClass("show");
+        });
+
+        /* ── SAMPLE DATA ── */
+        var today = new Date();
+
+        var contracts = [
+          {
+            numero: "CTR-2025-001",
+            cliente: "Maria Lopez",
+            identificacion: "0801-1990-04567",
+            plan: "Fibra 200 Mbps",
+            valor: "L. 899.00",
+            inicio: "2025-01-15",
+            vencimiento: "2026-01-15",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2025-01-15",
+          },
+          {
+            numero: "CTR-2025-002",
+            cliente: "Juan Perez",
+            identificacion: "0501-1985-09821",
+            plan: "Fibra 100 Mbps",
+            valor: "L. 599.00",
+            inicio: "2025-02-01",
+            vencimiento: "2026-02-01",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2025-02-01",
+          },
+          {
+            numero: "CTR-2025-003",
+            cliente: "Ana Ramirez",
+            identificacion: "0301-1992-11234",
+            plan: "Empresarial 1 Gbps",
+            valor: "L. 2,499.00",
+            inicio: "2024-10-20",
+            vencimiento: "2025-10-20",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2024-10-20",
+          },
+          {
+            numero: "CTR-2025-004",
+            cliente: "Roberto Torres",
+            identificacion: "0101-1988-05678",
+            plan: "Fibra 500 Mbps",
+            valor: "L. 1,299.00",
+            inicio: "2025-03-10",
+            vencimiento: "2026-03-10",
+            estado: "Proximo a vencer",
+            firmado: true,
+            fechaFirma: "2025-03-10",
+          },
+          {
+            numero: "CTR-2025-005",
+            cliente: "Carmen Flores",
+            identificacion: "0201-1995-07890",
+            plan: "Movil Ilimitado",
+            valor: "L. 499.00",
+            inicio: "2024-08-15",
+            vencimiento: "2025-08-15",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2024-08-15",
+          },
+          {
+            numero: "CTR-2025-006",
+            cliente: "Luis Hernandez",
+            identificacion: "0601-1983-02345",
+            plan: "Fibra 200 Mbps",
+            valor: "L. 899.00",
+            inicio: "2024-05-01",
+            vencimiento: "2025-05-01",
+            estado: "Vencido",
+            firmado: true,
+            fechaFirma: "2024-05-01",
+          },
+          {
+            numero: "CTR-2025-007",
+            cliente: "Diana Mejia",
+            identificacion: "0401-1991-08765",
+            plan: "Fibra 100 Mbps",
+            valor: "L. 599.00",
+            inicio: "2024-06-20",
+            vencimiento: "2025-06-20",
+            estado: "Vencido",
+            firmado: true,
+            fechaFirma: "2024-06-20",
+          },
+          {
+            numero: "CTR-2025-008",
+            cliente: "Fernando Castro",
+            identificacion: "0701-1987-03456",
+            plan: "Empresarial 1 Gbps",
+            valor: "L. 2,499.00",
+            inicio: "2025-04-01",
+            vencimiento: "2026-04-01",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2025-04-01",
+          },
+          {
+            numero: "CTR-2025-009",
+            cliente: "Gabriela Pineda",
+            identificacion: "0901-1994-06789",
+            plan: "Fibra 500 Mbps",
+            valor: "L. 1,299.00",
+            inicio: "2025-01-05",
+            vencimiento: "2026-01-05",
+            estado: "Proximo a vencer",
+            firmado: false,
+            fechaFirma: null,
+          },
+          {
+            numero: "CTR-2025-010",
+            cliente: "Miguel Zuniga",
+            identificacion: "1001-1986-01234",
+            plan: "Fibra 200 Mbps",
+            valor: "L. 899.00",
+            inicio: "2024-11-15",
+            vencimiento: "2025-11-15",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2024-11-15",
+          },
+          {
+            numero: "CTR-2025-011",
+            cliente: "Patricia Avila",
+            identificacion: "0802-1993-09012",
+            plan: "Movil Ilimitado",
+            valor: "L. 499.00",
+            inicio: "2024-04-10",
+            vencimiento: "2025-04-10",
+            estado: "Vencido",
+            firmado: true,
+            fechaFirma: "2024-04-10",
+          },
+          {
+            numero: "CTR-2025-012",
+            cliente: "Alejandro Reyes",
+            identificacion: "0502-1989-04321",
+            plan: "Fibra 100 Mbps",
+            valor: "L. 599.00",
+            inicio: "2025-05-20",
+            vencimiento: "2026-05-20",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2025-05-20",
+          },
+          {
+            numero: "CTR-2025-013",
+            cliente: "Sofia Aguilar",
+            identificacion: "0302-1996-07654",
+            plan: "Fibra 500 Mbps",
+            valor: "L. 1,299.00",
+            inicio: "2025-06-01",
+            vencimiento: "2026-06-01",
+            estado: "Proximo a vencer",
+            firmado: true,
+            fechaFirma: "2025-06-01",
+          },
+          {
+            numero: "CTR-2025-014",
+            cliente: "Eduardo Ramos",
+            identificacion: "0102-1982-02987",
+            plan: "Empresarial 1 Gbps",
+            valor: "L. 2,499.00",
+            inicio: "2024-03-15",
+            vencimiento: "2025-03-15",
+            estado: "Vencido",
+            firmado: true,
+            fechaFirma: "2024-03-15",
+          },
+          {
+            numero: "CTR-2025-015",
+            cliente: "Valeria Sosa",
+            identificacion: "0202-1997-05678",
+            plan: "Fibra 200 Mbps",
+            valor: "L. 899.00",
+            inicio: "2025-07-10",
+            vencimiento: "2026-07-10",
+            estado: "Activo",
+            firmado: true,
+            fechaFirma: "2025-07-10",
+          },
+        ];
+
+        /* Related data for each contract */
+        var clientData = {
+          "CTR-2025-001": {
+            nombre: "Maria Lopez",
+            identificacion: "0801-1990-04567",
+            telefono: "9988-7766",
+            correo: "maria.lopez@email.com",
+            direccion: "Col. Palmira, Tegucigalpa",
+          },
+          "CTR-2025-002": {
+            nombre: "Juan Perez",
+            identificacion: "0501-1985-09821",
+            telefono: "9977-6655",
+            correo: "juan.perez@email.com",
+            direccion: "Barrio Morazan, San Pedro Sula",
+          },
+          "CTR-2025-003": {
+            nombre: "Ana Ramirez",
+            identificacion: "0301-1992-11234",
+            telefono: "9966-5544",
+            correo: "ana.ramirez@corp.com",
+            direccion: "Zona Industrial, Choloma",
+          },
+          "CTR-2025-004": {
+            nombre: "Roberto Torres",
+            identificacion: "0101-1988-05678",
+            telefono: "9955-4433",
+            correo: "roberto.torres@email.com",
+            direccion: "Col. Kennedy, Tegucigalpa",
+          },
+          "CTR-2025-005": {
+            nombre: "Carmen Flores",
+            identificacion: "0201-1995-07890",
+            telefono: "9944-3322",
+            correo: "carmen.flores@email.com",
+            direccion: "Barrio El Centro, Comayagua",
+          },
+          "CTR-2025-006": {
+            nombre: "Luis Hernandez",
+            identificacion: "0601-1983-02345",
+            telefono: "9933-2211",
+            correo: "luis.hernandez@email.com",
+            direccion: "Col. Lomas del Guijarro, Tegucigalpa",
+          },
+          "CTR-2025-007": {
+            nombre: "Diana Mejia",
+            identificacion: "0401-1991-08765",
+            telefono: "9922-1100",
+            correo: "diana.mejia@email.com",
+            direccion: "Res. Los Alamos, La Ceiba",
+          },
+          "CTR-2025-008": {
+            nombre: "Fernando Castro",
+            identificacion: "0701-1987-03456",
+            telefono: "9911-0099",
+            correo: "fernando.castro@corp.com",
+            direccion: "Barrio Suyapa, San Pedro Sula",
+          },
+          "CTR-2025-009": {
+            nombre: "Gabriela Pineda",
+            identificacion: "0901-1994-06789",
+            telefono: "9900-9988",
+            correo: "gabriela.pineda@email.com",
+            direccion: "Col. Miraflores, Tegucigalpa",
+          },
+          "CTR-2025-010": {
+            nombre: "Miguel Zuniga",
+            identificacion: "1001-1986-01234",
+            telefono: "9899-8877",
+            correo: "miguel.zuniga@email.com",
+            direccion: "Barrio Guamilito, San Pedro Sula",
+          },
+          "CTR-2025-011": {
+            nombre: "Patricia Avila",
+            identificacion: "0802-1993-09012",
+            telefono: "9888-7766",
+            correo: "patricia.avila@email.com",
+            direccion: "Col. La Granja, Comayaguela",
+          },
+          "CTR-2025-012": {
+            nombre: "Alejandro Reyes",
+            identificacion: "0502-1989-04321",
+            telefono: "9877-6655",
+            correo: "alejandro.reyes@email.com",
+            direccion: "Res. El Sauce, Tegucigalpa",
+          },
+          "CTR-2025-013": {
+            nombre: "Sofia Aguilar",
+            identificacion: "0302-1996-07654",
+            telefono: "9866-5544",
+            correo: "sofia.aguilar@email.com",
+            direccion: "Col. Satelite, San Pedro Sula",
+          },
+          "CTR-2025-014": {
+            nombre: "Eduardo Ramos",
+            identificacion: "0102-1982-02987",
+            telefono: "9855-4433",
+            correo: "eduardo.ramos@corp.com",
+            direccion: "Barrio Abajo, Tegucigalpa",
+          },
+          "CTR-2025-015": {
+            nombre: "Valeria Sosa",
+            identificacion: "0202-1997-05678",
+            telefono: "9844-3322",
+            correo: "valeria.sosa@email.com",
+            direccion: "Col. Las Minitas, Tegucigalpa",
+          },
+        };
+
+        var salesData = {
+          "CTR-2025-001": {
+            codigo: "VTA-2025-001",
+            fecha: "2025-01-14",
+            plan: "Fibra 200 Mbps",
+            monto: "L. 899.00",
+            vendedor: "Carlos Mendoza",
+          },
+          "CTR-2025-002": {
+            codigo: "VTA-2025-003",
+            fecha: "2025-01-31",
+            plan: "Fibra 100 Mbps",
+            monto: "L. 599.00",
+            vendedor: "Ana Garcia",
+          },
+          "CTR-2025-003": {
+            codigo: "VTA-2024-048",
+            fecha: "2024-10-19",
+            plan: "Empresarial 1 Gbps",
+            monto: "L. 2,499.00",
+            vendedor: "Carlos Mendoza",
+          },
+          "CTR-2025-004": {
+            codigo: "VTA-2025-010",
+            fecha: "2025-03-09",
+            plan: "Fibra 500 Mbps",
+            monto: "L. 1,299.00",
+            vendedor: "Laura Martinez",
+          },
+          "CTR-2025-005": {
+            codigo: "VTA-2024-035",
+            fecha: "2024-08-14",
+            plan: "Movil Ilimitado",
+            monto: "L. 499.00",
+            vendedor: "Pedro Lopez",
+          },
+        };
+
+        var invoicesData = {
+          "CTR-2025-001": [
+            {
+              numero: "FAC-2025-0012",
+              fecha: "2025-02-15",
+              monto: "L. 899.00",
+              estado: "Pagada",
+            },
+            {
+              numero: "FAC-2025-0045",
+              fecha: "2025-03-15",
+              monto: "L. 899.00",
+              estado: "Pagada",
+            },
+            {
+              numero: "FAC-2025-0078",
+              fecha: "2025-04-15",
+              monto: "L. 899.00",
+              estado: "Pendiente",
+            },
+          ],
+          "CTR-2025-002": [
+            {
+              numero: "FAC-2025-0018",
+              fecha: "2025-03-01",
+              monto: "L. 599.00",
+              estado: "Pagada",
+            },
+            {
+              numero: "FAC-2025-0051",
+              fecha: "2025-04-01",
+              monto: "L. 599.00",
+              estado: "Pendiente",
+            },
+          ],
+          "CTR-2025-006": [
+            {
+              numero: "FAC-2024-0120",
+              fecha: "2024-06-01",
+              monto: "L. 899.00",
+              estado: "Pagada",
+            },
+            {
+              numero: "FAC-2024-0156",
+              fecha: "2024-07-01",
+              monto: "L. 899.00",
+              estado: "Pagada",
+            },
+            {
+              numero: "FAC-2025-0003",
+              fecha: "2025-01-01",
+              monto: "L. 899.00",
+              estado: "Vencida",
+            },
+          ],
+        };
+
+        /* ── KPI CARDS ── */
+        function renderKPIs() {
+          var activos = contracts.filter(function (c) {
+            return c.estado === "Activo";
+          }).length;
+          var proximos = contracts.filter(function (c) {
+            return c.estado === "Proximo a vencer";
+          }).length;
+          var vencidos = contracts.filter(function (c) {
+            return c.estado === "Vencido";
+          }).length;
+
+          var html =
+            '<div class="kpi-card">' +
+            '<div class="kpi-icon green"><i class="bi bi-file-earmark-check"></i></div>' +
+            '<div class="kpi-info">' +
+            '<div class="kpi-label">Contratos Activos</div>' +
+            '<div class="kpi-value">' +
+            activos +
+            "</div>" +
+            '<div class="kpi-sub">En vigencia actual</div>' +
+            "</div>" +
+            "</div>" +
+            '<div class="kpi-card">' +
+            '<div class="kpi-icon amber"><i class="bi bi-clock-history"></i></div>' +
+            '<div class="kpi-info">' +
+            '<div class="kpi-label">Por Vencer (15 dias)</div>' +
+            '<div class="kpi-value">' +
+            proximos +
+            "</div>" +
+            '<div class="kpi-sub">Requieren atencion</div>' +
+            "</div>" +
+            "</div>" +
+            '<div class="kpi-card">' +
+            '<div class="kpi-icon red"><i class="bi bi-file-earmark-x"></i></div>' +
+            '<div class="kpi-info">' +
+            '<div class="kpi-label">Contratos Vencidos</div>' +
+            '<div class="kpi-value">' +
+            vencidos +
+            "</div>" +
+            '<div class="kpi-sub">Necesitan renovacion</div>' +
+            "</div>" +
+            "</div>";
+
+          $("#kpiGrid").html(html);
+        }
+
+        /* ── FILTERING ── */
+        var perPage = 8;
+        var currentPage = 1;
+
+        function getFiltered() {
+          var q = $("#searchInput").val().toLowerCase();
+          var status = $("#filterStatus").val();
+          var plan = $("#filterPlan").val();
+          var dateFrom = $("#filterDateFrom").val();
+          var dateTo = $("#filterDateTo").val();
+
+          return contracts.filter(function (c) {
+            if (
+              q &&
+              c.numero.toLowerCase().indexOf(q) === -1 &&
+              c.cliente.toLowerCase().indexOf(q) === -1 &&
+              c.plan.toLowerCase().indexOf(q) === -1
+            )
+              return false;
+            if (status && c.estado !== status) return false;
+            if (plan && c.plan !== plan) return false;
+            if (dateFrom && c.inicio < dateFrom) return false;
+            if (dateTo && c.inicio > dateTo) return false;
+            return true;
+          });
+        }
+
+        function statusClass(estado) {
+          if (estado === "Activo") return "activo";
+          if (estado === "Proximo a vencer") return "proximo";
+          return "vencido";
+        }
+
+        function formatDate(d) {
+          if (!d) return "-";
+          var parts = d.split("-");
+          return parts[2] + "/" + parts[1] + "/" + parts[0];
+        }
+
+        /* ── RENDER TABLE ── */
+        function render() {
+          var filtered = getFiltered();
+          var totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+          if (currentPage > totalPages) currentPage = totalPages;
+
+          var start = (currentPage - 1) * perPage;
+          var pageItems = filtered.slice(start, start + perPage);
+
+          // Desktop table
+          var tbody = "";
+          pageItems.forEach(function (c, i) {
+            var idx = contracts.indexOf(c);
+            var cls = statusClass(c.estado);
+            tbody +=
+              '<tr data-idx="' +
+              idx +
+              '">' +
+              '<td><span class="contract-num">' +
+              c.numero +
+              "</span></td>" +
+              "<td>" +
+              c.cliente +
+              "</td>" +
+              "<td>" +
+              c.plan +
+              "</td>" +
+              "<td>" +
+              formatDate(c.inicio) +
+              "</td>" +
+              "<td>" +
+              formatDate(c.vencimiento) +
+              "</td>" +
+              '<td><span class="badge-contract-status ' +
+              cls +
+              '"><span class="dot"></span> ' +
+              c.estado +
+              "</span></td>" +
+              '<td style="text-align:center">' +
+              '<button class="action-btn btn-view" data-idx="' +
+              idx +
+              '" title="Ver contrato"><i class="bi bi-eye"></i></button> ' +
+              '<button class="action-btn download btn-download" data-idx="' +
+              idx +
+              '" title="Descargar PDF"><i class="bi bi-download"></i></button>' +
+              "</td>" +
+              "</tr>";
+          });
+          $("#tableBody").html(tbody);
+
+          // Mobile cards
+          var cards = "";
+          filtered.forEach(function (c) {
+            var idx = contracts.indexOf(c);
+            var cls = statusClass(c.estado);
+            cards +=
+              '<div class="contract-card-mobile" data-idx="' +
+              idx +
+              '">' +
+              '<div class="ccm-header">' +
+              '<span class="ccm-number">' +
+              c.numero +
+              "</span>" +
+              '<span class="badge-contract-status ' +
+              cls +
+              '"><span class="dot"></span> ' +
+              c.estado +
+              "</span>" +
+              "</div>" +
+              '<div class="ccm-body">' +
+              '<span class="ccm-label">Cliente</span><span class="ccm-value">' +
+              c.cliente +
+              "</span>" +
+              '<span class="ccm-label">Plan</span><span class="ccm-value">' +
+              c.plan +
+              "</span>" +
+              '<span class="ccm-label">Inicio</span><span class="ccm-value">' +
+              formatDate(c.inicio) +
+              "</span>" +
+              '<span class="ccm-label">Vencimiento</span><span class="ccm-value">' +
+              formatDate(c.vencimiento) +
+              "</span>" +
+              "</div>" +
+              '<div class="ccm-footer">' +
+              '<button class="ccm-btn primary btn-view" data-idx="' +
+              idx +
+              '"><i class="bi bi-eye"></i> Ver contrato</button>' +
+              '<button class="ccm-btn btn-download" data-idx="' +
+              idx +
+              '"><i class="bi bi-download"></i> PDF</button>' +
+              "</div>" +
+              "</div>";
+          });
+          $("#mobileCards").html(cards);
+
+          // Footer info
+          var endItem = Math.min(start + perPage, filtered.length);
+          $("#footerInfo").text(
+            "Mostrando " +
+              (filtered.length ? start + 1 : 0) +
+              "-" +
+              endItem +
+              " de " +
+              filtered.length +
+              " contratos",
+          );
+
+          // Pagination
+          var pagHtml = "";
+          pagHtml +=
+            "<button " +
+            (currentPage === 1 ? "disabled" : "") +
+            ' data-page="' +
+            (currentPage - 1) +
+            '"><i class="bi bi-chevron-left"></i></button>';
+          for (var p = 1; p <= totalPages; p++) {
+            pagHtml +=
+              '<button class="' +
+              (p === currentPage ? "active-page" : "") +
+              '" data-page="' +
+              p +
+              '">' +
+              p +
+              "</button>";
+          }
+          pagHtml +=
+            "<button " +
+            (currentPage === totalPages ? "disabled" : "") +
+            ' data-page="' +
+            (currentPage + 1) +
+            '"><i class="bi bi-chevron-right"></i></button>';
+          $("#paginationBtns").html(pagHtml);
+        }
+
+        /* ── EVENTS ── */
+        $(
+          "#searchInput, #filterStatus, #filterPlan, #filterDateFrom, #filterDateTo",
+        ).on("input change", function () {
+          currentPage = 1;
+          render();
+        });
+
+        $(document).on("click", "#paginationBtns button", function () {
+          var p = $(this).data("page");
+          if (p && p >= 1) {
+            currentPage = p;
+            render();
+          }
+        });
+
+        /* ── ROW CLICK → DETAIL ── */
+        $(document).on("click", ".contracts-table tbody tr", function () {
+          var idx = $(this).data("idx");
+          openDetail(idx);
+        });
+
+        $(document).on("click", ".btn-view", function (e) {
+          e.stopPropagation();
+          openDetail($(this).data("idx"));
+        });
+
+        $(document).on("click", ".contract-card-mobile", function (e) {
+          if ($(e.target).closest(".btn-download").length) return;
+          openDetail($(this).data("idx"));
+        });
+
+        /* ── DOWNLOAD (simulated) ── */
+        $(document).on("click", ".btn-download", function (e) {
+          e.stopPropagation();
+          var idx = $(this).data("idx");
+          showToast(
+            "Descargando " + contracts[idx].numero + ".pdf ...",
+            "success",
+          );
+        });
+
+        /* ── DETAIL PANEL ── */
+        function openDetail(idx) {
+          var c = contracts[idx];
+          var cls = statusClass(c.estado);
+          var cd = clientData[c.numero] || {};
+          var sd = salesData[c.numero] || null;
+          var inv = invoicesData[c.numero] || [];
+
+          var html = "";
+
+          // Contract highlight banner
+          html +=
+            '<div class="contract-highlight">' +
+            "<div>" +
+            '<div style="font-size:.72rem;opacity:.7;margin-bottom:4px;">Numero de contrato</div>' +
+            '<div class="ch-number">' +
+            c.numero +
+            "</div>" +
+            "</div>" +
+            '<span class="ch-badge ' +
+            cls +
+            '">' +
+            c.estado +
+            "</span>" +
+            "</div>";
+
+          // Info grid
+          html +=
+            '<div class="info-grid">' +
+            '<div class="info-item"><div class="info-label">Cliente</div><div class="info-value">' +
+            c.cliente +
+            "</div></div>" +
+            '<div class="info-item"><div class="info-label">Identificacion</div><div class="info-value">' +
+            c.identificacion +
+            "</div></div>" +
+            '<div class="info-item"><div class="info-label">Plan Contratado</div><div class="info-value">' +
+            c.plan +
+            "</div></div>" +
+            '<div class="info-item"><div class="info-label">Valor Mensual</div><div class="info-value">' +
+            c.valor +
+            "</div></div>" +
+            '<div class="info-item"><div class="info-label">Fecha de Inicio</div><div class="info-value">' +
+            formatDate(c.inicio) +
+            "</div></div>" +
+            '<div class="info-item"><div class="info-label">Fecha de Vencimiento</div><div class="info-value">' +
+            formatDate(c.vencimiento) +
+            "</div></div>" +
+            "</div>";
+
+          // PDF Viewer
+          html +=
+            '<div class="pdf-viewer-card">' +
+            '<div class="pdf-viewer-header">' +
+            '<h3><i class="bi bi-file-earmark-pdf" style="color:var(--red-500);"></i> Contrato de Servicio</h3>' +
+            '<div class="pdf-viewer-actions">' +
+            '<button class="btn-pdf-action" onclick="showToast(\'Descargando contrato...\',\'success\')"><i class="bi bi-download"></i> Descargar</button>' +
+            '<button class="btn-pdf-action" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir</button>' +
+            "</div>" +
+            "</div>" +
+            '<div class="pdf-viewer-body">' +
+            '<div class="pdf-content">' +
+            '<div class="pdf-logo">' +
+            "<h4>PACIFIC TELECOM</h4>" +
+            "<p>Contrato de Prestacion de Servicios de Telecomunicaciones</p>" +
+            "</div>" +
+            "<h5>1. Partes del Contrato</h5>" +
+            '<div class="clause">' +
+            "<strong>EL PRESTADOR:</strong> Pacific Telecom S.A. de C.V., con domicilio en Boulevard Morazan, Tegucigalpa, Honduras." +
+            "</div>" +
+            '<div class="clause">' +
+            "<strong>EL CLIENTE:</strong> " +
+            c.cliente +
+            ", con identificacion " +
+            c.identificacion +
+            "." +
+            "</div>" +
+            "<h5>2. Objeto del Contrato</h5>" +
+            '<div class="clause">' +
+            "Pacific Telecom se compromete a prestar al Cliente el servicio de <strong>" +
+            c.plan +
+            "</strong> " +
+            "por un valor mensual de <strong>" +
+            c.valor +
+            "</strong>, sujeto a los terminos y condiciones establecidos." +
+            "</div>" +
+            "<h5>3. Vigencia</h5>" +
+            '<div class="clause">' +
+            "El presente contrato tiene una vigencia de <strong>12 meses</strong>, " +
+            "desde el <strong>" +
+            formatDate(c.inicio) +
+            "</strong> hasta el <strong>" +
+            formatDate(c.vencimiento) +
+            "</strong>, " +
+            "renovable automaticamente salvo notificacion escrita con 30 dias de antelacion." +
+            "</div>" +
+            "<h5>4. Obligaciones del Prestador</h5>" +
+            '<div class="clause">' +
+            "a) Garantizar la disponibilidad del servicio con un SLA minimo del 99.5%.<br>" +
+            "b) Proporcionar soporte tecnico 24/7.<br>" +
+            "c) Notificar con antelacion cualquier mantenimiento programado." +
+            "</div>" +
+            "<h5>5. Obligaciones del Cliente</h5>" +
+            '<div class="clause">' +
+            "a) Realizar el pago mensual dentro de los primeros 15 dias del periodo.<br>" +
+            "b) No alterar ni manipular los equipos proporcionados.<br>" +
+            "c) Notificar cambios de domicilio con 15 dias de anticipacion." +
+            "</div>" +
+            '<div class="signature-line">' +
+            '<div class="sig-block">' +
+            '<div class="sig-line">Pacific Telecom S.A. de C.V.<br>Representante Legal</div>' +
+            "</div>" +
+            '<div class="sig-block">' +
+            '<div class="sig-line">' +
+            c.cliente +
+            "<br>El Cliente</div>" +
+            "</div>" +
+            "</div>" +
+            "</div>" +
+            "</div>" +
+            "</div>";
+
+          // Digital Signature section
+          html +=
+            '<div class="signature-section">' +
+            '<h3><i class="bi bi-pen" style="color:var(--blue-500);"></i> Firma Digital</h3>' +
+            '<div class="signature-display">' +
+            '<div class="signature-canvas-wrapper ' +
+            (c.firmado ? "signed" : "") +
+            '">' +
+            '<canvas id="signatureCanvas" width="220" height="100"></canvas>' +
+            "</div>" +
+            '<div class="signature-meta">' +
+            '<div class="sig-status ' +
+            (c.firmado ? "signed" : "pending") +
+            '">' +
+            '<i class="bi ' +
+            (c.firmado ? "bi-check-circle-fill" : "bi-hourglass-split") +
+            '"></i> ' +
+            (c.firmado ? "Firmado" : "Pendiente de firma") +
+            "</div>" +
+            '<div class="sig-date">' +
+            (c.firmado
+              ? "Fecha de firma: " + formatDate(c.fechaFirma)
+              : "Aun no se ha registrado firma") +
+            "</div>" +
+            "</div>" +
+            "</div>" +
+            "</div>";
+
+          // Related tabs
+          html +=
+            '<div class="related-section">' +
+            '<div class="related-tabs">' +
+            '<button class="related-tab-btn active" data-tab="cliente">Datos del Cliente</button>' +
+            '<button class="related-tab-btn" data-tab="venta">Venta Asociada</button>' +
+            '<button class="related-tab-btn" data-tab="facturas">Facturas</button>' +
+            "</div>" +
+            '<div class="related-tab-pane active" id="tabCliente">' +
+            buildClienteTab(cd) +
+            "</div>" +
+            '<div class="related-tab-pane" id="tabVenta">' +
+            buildVentaTab(sd) +
+            "</div>" +
+            '<div class="related-tab-pane" id="tabFacturas">' +
+            buildFacturasTab(inv) +
+            "</div>" +
+            "</div>";
+
+          $("#detailBody").html(html);
+          $("#detailOverlay").addClass("show");
+
+          // Draw simulated signature on canvas
+          if (c.firmado) {
+            setTimeout(function () {
+              drawSignature(c.cliente);
+            }, 100);
+          }
+
+          // Tab switching
+          $("#detailBody")
+            .off("click", ".related-tab-btn")
+            .on("click", ".related-tab-btn", function () {
+              var tab = $(this).data("tab");
+              $(".related-tab-btn").removeClass("active");
+              $(this).addClass("active");
+              $(".related-tab-pane").removeClass("active");
+              $("#tab" + tab.charAt(0).toUpperCase() + tab.slice(1)).addClass(
+                "active",
+              );
+            });
+        }
+
+        function buildClienteTab(cd) {
+          if (!cd.nombre)
+            return '<div class="empty-state"><i class="bi bi-person"></i>Sin datos de cliente</div>';
+          return (
+            '<table class="mini-table">' +
+            "<tbody>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);width:140px;">Nombre</td><td>' +
+            cd.nombre +
+            "</td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Identificacion</td><td>' +
+            cd.identificacion +
+            "</td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Telefono</td><td>' +
+            cd.telefono +
+            "</td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Correo</td><td>' +
+            cd.correo +
+            "</td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Direccion</td><td>' +
+            cd.direccion +
+            "</td></tr>" +
+            "</tbody></table>"
+          );
+        }
+
+        function buildVentaTab(sd) {
+          if (!sd)
+            return '<div class="empty-state"><i class="bi bi-cart"></i>Sin venta asociada</div>';
+          return (
+            '<table class="mini-table">' +
+            "<tbody>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);width:140px;">Codigo de Venta</td><td><strong>' +
+            sd.codigo +
+            "</strong></td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Fecha</td><td>' +
+            formatDate(sd.fecha) +
+            "</td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Plan</td><td>' +
+            sd.plan +
+            "</td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Monto</td><td><strong>' +
+            sd.monto +
+            "</strong></td></tr>" +
+            '<tr><td style="font-weight:600;color:var(--gray-500);">Vendedor</td><td>' +
+            sd.vendedor +
+            "</td></tr>" +
+            "</tbody></table>"
+          );
+        }
+
+        function buildFacturasTab(inv) {
+          if (inv.length === 0)
+            return '<div class="empty-state"><i class="bi bi-receipt"></i>Sin facturas asociadas</div>';
+          var t =
+            '<table class="mini-table"><thead><tr><th>Numero</th><th>Fecha</th><th>Monto</th><th>Estado</th></tr></thead><tbody>';
+          inv.forEach(function (f) {
+            var cls =
+              f.estado === "Pagada"
+                ? "activo"
+                : f.estado === "Pendiente"
+                  ? "proximo"
+                  : "vencido";
+            t +=
+              "<tr>" +
+              "<td><strong>" +
+              f.numero +
+              "</strong></td>" +
+              "<td>" +
+              formatDate(f.fecha) +
+              "</td>" +
+              "<td>" +
+              f.monto +
+              "</td>" +
+              '<td><span class="badge-contract-status ' +
+              cls +
+              '" style="font-size:.72rem;"><span class="dot"></span> ' +
+              f.estado +
+              "</span></td>" +
+              "</tr>";
+          });
+          return t + "</tbody></table>";
+        }
+
+        /* ── DRAW SIMULATED SIGNATURE ── */
+        function drawSignature(name) {
+          var canvas = document.getElementById("signatureCanvas");
+          if (!canvas) return;
+          var ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Generate a scribbly signature based on name
+          ctx.strokeStyle = "#1a4b8c";
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+
+          var startX = 20;
+          var startY = 55;
+          ctx.moveTo(startX, startY);
+
+          // Create flowing curves based on character codes
+          var seed = 0;
+          for (var i = 0; i < name.length; i++) seed += name.charCodeAt(i);
+
+          var x = startX;
+          for (var j = 0; j < name.length && x < 195; j++) {
+            var charCode = name.charCodeAt(j);
+            var dy = (charCode % 30) - 15;
+            var dx = 10 + (charCode % 8);
+            var cp1x = x + dx * 0.3;
+            var cp1y = startY + dy * 1.2;
+            var cp2x = x + dx * 0.7;
+            var cp2y = startY - dy * 0.8;
+            x += dx;
+            ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, startY + dy * 0.3);
+          }
+
+          ctx.stroke();
+
+          // Add a subtle underline
+          ctx.beginPath();
+          ctx.strokeStyle = "rgba(26,75,140,.3)";
+          ctx.lineWidth = 1;
+          ctx.moveTo(20, 78);
+          ctx.lineTo(195, 78);
+          ctx.stroke();
+        }
+
+        /* ── CLOSE DETAIL ── */
+        $("#detailCloseBtn").on("click", function () {
+          $("#detailOverlay").removeClass("show");
+        });
+
+        $("#detailOverlay").on("click", function (e) {
+          if ($(e.target).is("#detailOverlay")) {
+            $(this).removeClass("show");
+          }
+        });
+
+        /* ── TOAST ── */
+        window.showToast = function (msg, type) {
+          var $toast = $("#toastMsg");
+          $("#toastText").text(msg);
+          $toast.removeClass("success error show").addClass(type + " show");
+          $toast
+            .find("i")
+            .attr(
+              "class",
+              type === "success"
+                ? "bi bi-check-circle-fill"
+                : "bi bi-x-circle-fill",
+            );
+          setTimeout(function () {
+            $toast.removeClass("show");
+          }, 3000);
+        };
+
+        /* ── INIT ── */
+        renderKPIs();
+        render();
+      });
+    </script>
+  </body>
+</html>

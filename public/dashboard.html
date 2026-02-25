@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacific Telecom - Dashboard</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Palette (matches login) ── */
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2440;
+      --blue-700: #143562;
+      --blue-600: #1a4b8c;
+      --blue-500: #1e6abf;
+      --blue-400: #3b8de0;
+      --blue-300: #6eb1f0;
+      --cyan-400: #22d3ee;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --white: #ffffff;
+      --red-500: #ef4444;
+      --red-50: #fef2f2;
+      --green-500: #22c55e;
+      --green-50: #f0fdf4;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-800) 100%);
+      z-index: 1040;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s ease;
+    }
+
+    .sidebar-brand {
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-brand-logo {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-logo svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .sidebar-brand-text h2 {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+      letter-spacing: .02em;
+    }
+
+    .sidebar-brand-text p {
+      font-size: .68rem;
+      color: rgba(255,255,255,.5);
+      margin: 0;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1rem 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-nav-label {
+      font-size: .65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.35);
+      padding: .5rem 1.25rem .4rem;
+    }
+
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: .65rem 1.25rem;
+      font-size: .85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      margin: 1px 0;
+    }
+
+    .sidebar-nav-item:hover {
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.85);
+    }
+
+    .sidebar-nav-item.active {
+      background: rgba(30,106,191,.35);
+      color: var(--white);
+      border-left-color: var(--cyan-400);
+    }
+
+    .sidebar-nav-item i {
+      font-size: 1.1rem;
+      width: 22px;
+      text-align: center;
+    }
+
+    .sidebar-nav-item .badge-web {
+      margin-left: auto;
+      font-size: .6rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(34,211,238,.15);
+      color: var(--cyan-400);
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-footer .sidebar-nav-item {
+      padding: .6rem 0;
+      border-left: none;
+      color: rgba(255,255,255,.5);
+    }
+
+    .sidebar-footer .sidebar-nav-item:hover {
+      color: var(--red-500);
+      background: transparent;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-width);
+      right: 0;
+      height: var(--topbar-height);
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      z-index: 1030;
+      transition: left .3s ease;
+    }
+
+    .topbar-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--gray-700);
+      cursor: pointer;
+      margin-right: .75rem;
+      padding: 4px;
+    }
+
+    .topbar-search {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .topbar-search i {
+      position: absolute;
+      left: .85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      font-size: .95rem;
+    }
+
+    .topbar-search input {
+      width: 100%;
+      padding: .55rem .9rem .55rem 2.5rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: .85rem;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      transition: border-color .2s, box-shadow .2s;
+      font-family: inherit;
+    }
+
+    .topbar-search input:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(30,106,191,.1);
+      background: var(--white);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .topbar-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color .2s, background .2s;
+      color: var(--gray-600);
+    }
+
+    .topbar-icon-btn:hover {
+      border-color: var(--gray-300);
+      background: var(--gray-50);
+    }
+
+    .topbar-icon-btn i {
+      font-size: 1.1rem;
+    }
+
+    .topbar-icon-btn .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background: var(--red-500);
+      border-radius: 50%;
+      border: 2px solid var(--white);
+    }
+
+    .topbar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 8px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 10px;
+      transition: background .2s;
+      position: relative;
+    }
+
+    .topbar-user:hover {
+      background: var(--gray-50);
+    }
+
+    .topbar-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .topbar-user-info {
+      line-height: 1.2;
+    }
+
+    .topbar-user-info .name {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .topbar-user-info .role {
+      font-size: .7rem;
+      color: var(--gray-500);
+    }
+
+    .topbar-user .bi-chevron-down {
+      font-size: .7rem;
+      color: var(--gray-400);
+    }
+
+    /* User dropdown */
+    .user-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      min-width: 180px;
+      padding: .4rem;
+      display: none;
+      z-index: 1050;
+    }
+
+    .user-dropdown.show { display: block; }
+
+    .user-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: .55rem .75rem;
+      font-size: .83rem;
+      color: var(--gray-700);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background .15s;
+    }
+
+    .user-dropdown a:hover {
+      background: var(--gray-50);
+    }
+
+    .user-dropdown a.logout { color: var(--red-500); }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding-top: var(--topbar-height);
+      min-height: 100vh;
+      transition: margin-left .3s ease;
+    }
+
+    .content-body {
+      padding: 1.5rem;
+    }
+
+    /* Page header */
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: .25rem;
+    }
+
+    .page-header p {
+      font-size: .88rem;
+      color: var(--gray-500);
+      margin: 0;
+    }
+
+    /* ── KPI Cards ── */
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 1.25rem;
+      height: 100%;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .kpi-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      transform: translateY(-2px);
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .75rem;
+    }
+
+    .kpi-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .kpi-icon.blue {
+      background: rgba(30,106,191,.1);
+      color: var(--blue-500);
+    }
+
+    .kpi-icon.green {
+      background: rgba(34,197,94,.1);
+      color: var(--green-500);
+    }
+
+    .kpi-icon.cyan {
+      background: rgba(34,211,238,.1);
+      color: var(--cyan-400);
+    }
+
+    .kpi-icon.amber {
+      background: rgba(245,158,11,.1);
+      color: var(--amber-500);
+    }
+
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .kpi-badge.up {
+      background: var(--green-50);
+      color: var(--green-500);
+    }
+
+    .kpi-badge.down {
+      background: var(--red-50);
+      color: var(--red-500);
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1.2;
+      margin-bottom: .15rem;
+    }
+
+    .kpi-label {
+      font-size: .78rem;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+
+    /* ── Chart Cards ── */
+    .chart-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 1.25rem;
+      height: 100%;
+    }
+
+    .chart-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .chart-card-header h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0;
+    }
+
+    .chart-card-header .subtitle {
+      font-size: .75rem;
+      color: var(--gray-500);
+    }
+
+    .chart-period-select {
+      font-size: .78rem;
+      padding: .3rem .6rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      background: var(--gray-50);
+      color: var(--gray-700);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ── Alert Cards ── */
+    .alert-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 1.25rem;
+      height: 100%;
+    }
+
+    .alert-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .alert-card-header h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0;
+    }
+
+    .alert-card-header .count-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: rgba(30,106,191,.08);
+      color: var(--blue-600);
+    }
+
+    .alert-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .alert-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .65rem 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: .82rem;
+    }
+
+    .alert-list li:last-child { border-bottom: none; }
+
+    .alert-list .client-name {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .alert-list .plan-name,
+    .alert-list .amount {
+      color: var(--gray-500);
+      font-size: .78rem;
+    }
+
+    .alert-list .date-badge {
+      font-size: .7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .alert-list .date-badge.urgent {
+      background: var(--red-50);
+      color: var(--red-500);
+    }
+
+    .alert-list .date-badge.warning {
+      background: var(--amber-50);
+      color: var(--amber-500);
+    }
+
+    /* ── Employee Table ── */
+    .table-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .table-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .table-card-header h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0;
+    }
+
+    .emp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .emp-table thead th {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--gray-500);
+      padding: .6rem .75rem;
+      border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+
+    .emp-table thead th:first-child { border-radius: 8px 0 0 0; }
+    .emp-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+    .emp-table tbody td {
+      font-size: .83rem;
+      color: var(--gray-700);
+      padding: .7rem .75rem;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: middle;
+    }
+
+    .emp-table tbody tr:last-child td { border-bottom: none; }
+
+    .emp-table tbody tr:hover {
+      background: var(--gray-50);
+    }
+
+    .emp-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .emp-name { font-weight: 600; color: var(--gray-900); }
+
+    .progress-bar-custom {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--gray-100);
+      overflow: hidden;
+      min-width: 80px;
+    }
+
+    .progress-bar-custom .bar {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .6s ease;
+    }
+
+    /* ── Backdrop ── */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 1035;
+      display: none;
+    }
+
+    .sidebar-backdrop.show { display: block; }
+
+    /* ── Responsive ── */
+    @media (max-width: 991.98px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .topbar {
+        left: 0;
+      }
+
+      .topbar-hamburger {
+        display: flex;
+      }
+
+      .topbar-user-info { display: none; }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .content-body {
+        padding: 1rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .topbar-search { display: none; }
+    }
+
+    /* Scrollbar for sidebar */
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── SIDEBAR BACKDROP (mobile) ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="4" fill="#22d3ee"/>
+          <circle cx="20" cy="20" r="10" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity=".6"/>
+          <circle cx="20" cy="20" r="16" stroke="#22d3ee" stroke-width="1" fill="none" opacity=".3"/>
+          <line x1="20" y1="4" x2="20" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="36" y1="20" x2="30" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="20" y1="36" x2="20" y2="30" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="4" y1="20" x2="10" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>PACIFIC TELECOM</h2>
+        <p>Gestion Comercial</p>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="sidebar-nav-label">Principal</div>
+      <a href="dashboard.html" class="sidebar-nav-item active">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+      <a href="clientes.html" class="sidebar-nav-item">
+        <i class="bi bi-people-fill"></i> Clientes
+      </a>
+      <a href="ventas.html" class="sidebar-nav-item">
+        <i class="bi bi-cart-check-fill"></i> Ventas
+      </a>
+      <a href="contratos.html" class="sidebar-nav-item">
+        <i class="bi bi-file-earmark-text-fill"></i> Contratos
+      </a>
+
+      <div class="sidebar-nav-label" style="margin-top:.5rem;">Administracion</div>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-wifi"></i> Planes
+        <span class="badge-web">WEB</span>
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-person-badge-fill"></i> Empleados
+        <span class="badge-web">WEB</span>
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-receipt"></i> Facturas
+        <span class="badge-web">WEB</span>
+      </a>
+
+      <!-- <div class="sidebar-nav-label" style="margin-top:.5rem;">Analisis</div>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-bar-chart-line-fill"></i> Reportes
+      </a>
+      <a href="#" class="sidebar-nav-item">
+        <i class="bi bi-gear-fill"></i> Configuracion
+      </a> -->
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="sidebar-nav-item">
+        <i class="bi bi-box-arrow-left"></i> Cerrar sesion
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar" id="topbar">
+    <button class="topbar-hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Buscar cliente, venta o contrato..." aria-label="Busqueda global" />
+    </div>
+
+    <div class="topbar-right">
+      <button class="topbar-icon-btn" aria-label="Notificaciones" id="notifBtn">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+
+      <div class="topbar-user" id="userMenuToggle">
+        <div class="topbar-avatar">CM</div>
+        <div class="topbar-user-info">
+          <div class="name">Carlos Martinez</div>
+          <div class="role">Asesor Comercial</div>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#"><i class="bi bi-person"></i> Mi Perfil</a>
+          <a href="#"><i class="bi bi-gear"></i> Configuracion</a>
+          <hr style="margin:.3rem 0; border-color: var(--gray-100);" />
+          <a href="login.html" class="logout"><i class="bi bi-box-arrow-left"></i> Cerrar sesion</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+    <div class="content-body">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Resumen de actividad comercial &mdash; Febrero 2026</p>
+      </div>
+
+      <!-- ── KPI Cards ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon blue"><i class="bi bi-check-circle-fill"></i></div>
+              <span class="kpi-badge up"><i class="bi bi-arrow-up-short"></i> 12.5%</span>
+            </div>
+            <div class="kpi-value">284</div>
+            <div class="kpi-label">Ventas cerradas</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon green"><i class="bi bi-people-fill"></i></div>
+              <span class="kpi-badge up"><i class="bi bi-arrow-up-short"></i> 8.3%</span>
+            </div>
+            <div class="kpi-value">1,847</div>
+            <div class="kpi-label">Clientes registrados</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon cyan"><i class="bi bi-currency-dollar"></i></div>
+              <span class="kpi-badge down"><i class="bi bi-arrow-down-short"></i> 3.2%</span>
+            </div>
+            <div class="kpi-value">$42,680</div>
+            <div class="kpi-label">Ingresos estimados del mes</div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon amber"><i class="bi bi-star-fill"></i></div>
+              <span class="kpi-badge up"><i class="bi bi-arrow-up-short"></i> 5.1%</span>
+            </div>
+            <div class="kpi-value">Fibra 100</div>
+            <div class="kpi-label">Plan mas vendido</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Charts Row ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-7">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Ventas por dia de la semana</h3>
+                <span class="subtitle">Ultima semana</span>
+              </div>
+              <select class="chart-period-select" id="barChartPeriod">
+                <option>Esta semana</option>
+                <option>Semana pasada</option>
+                <option>Ultimas 4 semanas</option>
+              </select>
+            </div>
+            <canvas id="barChart" height="260"></canvas>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Ventas por plan</h3>
+                <span class="subtitle">Distribucion mensual</span>
+              </div>
+            </div>
+            <canvas id="doughnutChart" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Alerts Row ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-6">
+          <div class="alert-card">
+            <div class="alert-card-header">
+              <h3><i class="bi bi-file-earmark-text" style="color:var(--blue-500);margin-right:6px;"></i>Contratos por vencer</h3>
+              <span class="count-badge">5 proximos</span>
+            </div>
+            <ul class="alert-list" id="contractAlerts">
+              <li>
+                <div>
+                  <span class="client-name">Maria Gonzalez</span><br/>
+                  <span class="plan-name">Fibra 100 Mbps</span>
+                </div>
+                <span class="date-badge urgent">28 Feb 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Juan Perez</span><br/>
+                  <span class="plan-name">Movil Premium</span>
+                </div>
+                <span class="date-badge urgent">01 Mar 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Ana Torres</span><br/>
+                  <span class="plan-name">TV + Internet 200</span>
+                </div>
+                <span class="date-badge warning">05 Mar 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Roberto Diaz</span><br/>
+                  <span class="plan-name">Fibra 50 Mbps</span>
+                </div>
+                <span class="date-badge warning">08 Mar 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Lucia Mendoza</span><br/>
+                  <span class="plan-name">Pack Empresarial</span>
+                </div>
+                <span class="date-badge warning">10 Mar 2026</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="alert-card">
+            <div class="alert-card-header">
+              <h3><i class="bi bi-receipt" style="color:var(--amber-500);margin-right:6px;"></i>Facturas por vencer</h3>
+              <span class="count-badge">5 proximas</span>
+            </div>
+            <ul class="alert-list" id="invoiceAlerts">
+              <li>
+                <div>
+                  <span class="client-name">Carlos Ruiz</span><br/>
+                  <span class="amount">$185.00</span>
+                </div>
+                <span class="date-badge urgent">26 Feb 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Elena Vargas</span><br/>
+                  <span class="amount">$320.50</span>
+                </div>
+                <span class="date-badge urgent">27 Feb 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Pedro Castillo</span><br/>
+                  <span class="amount">$95.00</span>
+                </div>
+                <span class="date-badge warning">03 Mar 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Sofia Ramirez</span><br/>
+                  <span class="amount">$450.00</span>
+                </div>
+                <span class="date-badge warning">07 Mar 2026</span>
+              </li>
+              <li>
+                <div>
+                  <span class="client-name">Diego Herrera</span><br/>
+                  <span class="amount">$210.75</span>
+                </div>
+                <span class="date-badge warning">09 Mar 2026</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Employee Performance ── -->
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3><i class="bi bi-trophy" style="color:var(--amber-500);margin-right:6px;"></i>Rendimiento de empleados</h3>
+              <select class="chart-period-select">
+                <option>Este mes</option>
+                <option>Mes pasado</option>
+                <option>Trimestre</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="emp-table">
+                <thead>
+                  <tr>
+                    <th>Empleado</th>
+                    <th>Ventas</th>
+                    <th>Monto vendido</th>
+                    <th>Meta</th>
+                    <th>Rendimiento</th>
+                  </tr>
+                </thead>
+                <tbody id="empTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <script>
+    $(function () {
+
+      // ── Sidebar Toggle (mobile) ──
+      const $sidebar = $('#sidebar');
+      const $backdrop = $('#sidebarBackdrop');
+
+      $('#hamburgerBtn').on('click', function () {
+        $sidebar.addClass('open');
+        $backdrop.addClass('show');
+      });
+
+      $backdrop.on('click', function () {
+        $sidebar.removeClass('open');
+        $backdrop.removeClass('show');
+      });
+
+      // ── User Dropdown Toggle ──
+      const $userToggle = $('#userMenuToggle');
+      const $dropdown = $('#userDropdown');
+
+      $userToggle.on('click', function (e) {
+        e.stopPropagation();
+        $dropdown.toggleClass('show');
+      });
+
+      $(document).on('click', function () {
+        $dropdown.removeClass('show');
+      });
+
+      // ── Sidebar active state ──
+      $('.sidebar-nav-item').on('click', function (e) {
+        if ($(this).attr('href') === '#') e.preventDefault();
+        $('.sidebar-nav-item').removeClass('active');
+        $(this).addClass('active');
+
+        // Close sidebar on mobile
+        if ($(window).width() < 992) {
+          $sidebar.removeClass('open');
+          $backdrop.removeClass('show');
+        }
+      });
+
+      // ── BAR CHART: Ventas por dia ──
+      const barCtx = document.getElementById('barChart').getContext('2d');
+      const barGradient = barCtx.createLinearGradient(0, 0, 0, 260);
+      barGradient.addColorStop(0, 'rgba(30, 106, 191, 0.85)');
+      barGradient.addColorStop(1, 'rgba(30, 106, 191, 0.3)');
+
+      new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo'],
+          datasets: [{
+            label: 'Ventas',
+            data: [38, 52, 45, 61, 55, 42, 31],
+            backgroundColor: barGradient,
+            borderColor: 'rgba(30, 106, 191, 1)',
+            borderWidth: 1,
+            borderRadius: 8,
+            borderSkipped: false,
+            barThickness: 32,
+            hoverBackgroundColor: 'rgba(30, 106, 191, 1)'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleFont: { family: 'Inter', size: 12, weight: '600' },
+              bodyFont: { family: 'Inter', size: 12 },
+              padding: 10,
+              cornerRadius: 8,
+              displayColors: false,
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.parsed.y + ' ventas';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Inter', size: 11, weight: '500' },
+                color: '#94a3b8'
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: 'rgba(226, 232, 240, .6)',
+                drawBorder: false
+              },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#94a3b8',
+                stepSize: 10
+              }
+            }
+          }
+        }
+      });
+
+      // ── DOUGHNUT CHART: Ventas por plan ──
+      const doughCtx = document.getElementById('doughnutChart').getContext('2d');
+
+      new Chart(doughCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Fibra 100', 'Movil Premium', 'TV + Internet', 'Pack Empresarial', 'Fibra 50'],
+          datasets: [{
+            data: [95, 62, 48, 38, 41],
+            backgroundColor: [
+              '#1e6abf',
+              '#3b8de0',
+              '#6eb1f0',
+              '#22d3ee',
+              '#0f2440'
+            ],
+            borderWidth: 3,
+            borderColor: '#ffffff',
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                padding: 16,
+                usePointStyle: true,
+                pointStyle: 'rectRounded',
+                font: { family: 'Inter', size: 11, weight: '500' },
+                color: '#334155'
+              }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleFont: { family: 'Inter', size: 12, weight: '600' },
+              bodyFont: { family: 'Inter', size: 12 },
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(ctx) {
+                  const total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                  const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                  return ctx.label + ': ' + ctx.parsed + ' (' + pct + '%)';
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // ── Employee Performance Table ──
+      const employees = [
+        { name: 'Ana Rodriguez', initials: 'AR', color: '#1e6abf', sales: 52, amount: 8420, goal: 60 },
+        { name: 'Luis Fernandez', initials: 'LF', color: '#22c55e', sales: 48, amount: 7650, goal: 50 },
+        { name: 'Patricia Gomez', initials: 'PG', color: '#f59e0b', sales: 45, amount: 7200, goal: 55 },
+        { name: 'Miguel Santos', initials: 'MS', color: '#3b8de0', sales: 41, amount: 6340, goal: 50 },
+        { name: 'Carmen Lara', initials: 'CL', color: '#22d3ee', sales: 38, amount: 5800, goal: 45 },
+        { name: 'Jorge Navarro', initials: 'JN', color: '#6eb1f0', sales: 35, amount: 5100, goal: 50 },
+        { name: 'Daniela Rios', initials: 'DR', color: '#0f2440', sales: 25, amount: 3170, goal: 40 }
+      ];
+
+      const $tbody = $('#empTableBody');
+
+      employees.forEach(function (emp) {
+        const pct = Math.min(Math.round((emp.sales / emp.goal) * 100), 100);
+        let barColor = '#1e6abf';
+        if (pct >= 90) barColor = '#22c55e';
+        else if (pct >= 70) barColor = '#f59e0b';
+        else if (pct < 70) barColor = '#ef4444';
+
+        const row = '<tr>' +
+          '<td>' +
+            '<span class="emp-avatar" style="background:' + emp.color + ';">' + emp.initials + '</span>' +
+            '<span class="emp-name">' + emp.name + '</span>' +
+          '</td>' +
+          '<td><strong>' + emp.sales + '</strong></td>' +
+          '<td>$' + emp.amount.toLocaleString() + '</td>' +
+          '<td>' + emp.sales + ' / ' + emp.goal + '</td>' +
+          '<td>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+              '<div class="progress-bar-custom">' +
+                '<div class="bar" style="width:' + pct + '%;background:' + barColor + ';"></div>' +
+              '</div>' +
+              '<span style="font-size:.75rem;font-weight:600;color:' + barColor + ';">' + pct + '%</span>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+
+        $tbody.append(row);
+      });
+
+    });
+  </script>
+</body>
+</html>
